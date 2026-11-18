@@ -13,6 +13,8 @@
 
 Personal portfolio and initiatives site — a fast, accessible static site built with Astro.
 
+**AI / new chat:** attach [`archive/CONTEXT.md`](archive/CONTEXT.md) (`@archive/CONTEXT.md`) — one file for stack, conventions, and in-progress work.
+
 [Visit site](https://dulfvincent.com) · [Resume](https://drive.google.com/file/d/1A7A7vCX-RCuU4M4-kiMEhtevwqRHaQ6O/view?usp=sharing) · [LinkedIn](https://linkedin.com/in/dvgenis)
 
 </div>
@@ -113,7 +115,7 @@ Each site page is a **self-contained folder**: Markdown copy, frontmatter, and i
 │   ├── organize-media.mjs       # dedupe & assign images to pages
 │   └── extract-export.mjs       # Google Sites → Markdown
 ├── vercel.json                  # Vercel build: Astro → dist/
-├── archive/media/_unused/       # Unreferenced export images (gitignored)
+├── archive/                       # Local-only context & unused media (gitignored)
 └── .github/workflows/           # CI build check (Vercel handles production)
 ```
 

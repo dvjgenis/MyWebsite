@@ -26,8 +26,8 @@ npm-debug.log*
 # astro
 .astro/
 
-# orphaned images moved out of public/ (see archive/media/)
-archive/media/_unused/
+# local-only: agent context, migration notes, unused export images (never commit)
+archive/
 
 # local crawl / migration artifacts
 .tmp-*
