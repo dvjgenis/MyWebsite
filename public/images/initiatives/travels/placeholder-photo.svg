@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Photo placeholder">
+  <rect width="100%" height="100%" fill="#e5e0d8"/>
+  <rect x="80" y="80" width="1440" height="740" rx="24" fill="#d9d2c8" stroke="#b8afa3" stroke-width="2" stroke-dasharray="12 8"/>
+  <text x="800" y="455" text-anchor="middle" fill="#7a7168" font-family="system-ui, sans-serif" font-size="28">Photos coming soon</text>
+</svg>

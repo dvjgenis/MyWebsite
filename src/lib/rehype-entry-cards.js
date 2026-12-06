@@ -137,16 +137,18 @@ function isAiToolEntry(title) {
 const CAROUSEL_PAGES = new Set(["initiatives/projects", "initiatives/work"]);
 
 function pageSlugFromFile(file) {
-  const fromMatter = file?.data?.astro?.frontmatter?.slug;
+  const fromMatter =
+    file?.data?.astro?.frontmatter?.slug ??
+    file?.data?.slug ??
+    file?.data?.meta?.slug;
   if (fromMatter) return String(fromMatter);
   const candidates = [file?.path, file?.history?.[0], file?.dirname].filter(Boolean).map(String);
   for (const raw of candidates) {
     const norm = raw.replace(/\\/g, "/");
-    const match =
-      norm.match(/\/content\/pages\/(.+?)\/index\.md$/i) ||
-      norm.match(/content\/pages\/(.+?)\/index\.md$/i) ||
-      norm.match(/\/pages\/(.+?)\/index\.md$/i);
-    if (match) return match[1];
+    const fromContent = norm.match(/(?:^|\/)content\/pages\/(.+?)\/index\.md$/i);
+    if (fromContent) return fromContent[1];
+    const fromInitiatives = norm.match(/(?:^|\/)initiatives\/(.+?)\/index\.md$/i);
+    if (fromInitiatives) return `initiatives/${fromInitiatives[1]}`;
   }
   return "";
 }
@@ -368,8 +370,18 @@ function nodeHasCarousel(nodes) {
   );
 }
 
+function isCountryHeading(title) {
+  const t = title.trim().replace(/\s*\([^)]*\)\s*$/, "").trim();
+  if (/^(costa\s+rica|united\s+arab\s+emirates|united\s+states|united\s+kingdom|new\s+zealand|south\s+africa|south\s+korea|north\s+macedonia|el\s+salvador|sri\s+lanka|papua\s+new\s+guinea)$/i.test(t)) {
+    return true;
+  }
+  if (/^(weeklong family visit)$/i.test(t)) return false;
+  return /^(philippines|qatar|cuba|canada|europe|germany|france|spain|sweden|poland|austria|morocco|switzerland)$/i.test(t);
+}
+
 function isPersonHeading(title) {
   if (isAiToolEntry(title)) return false;
+  if (isCountryHeading(title)) return false;
   if (/^(dr\.|prof\.)\s+[A-Z]/i.test(title)) return true;
   if (/[|:—!&/?]/.test(title)) return false;
   if (/\d/.test(title)) return false;
@@ -872,8 +884,10 @@ function sectionCard(section, people, { useCarousel = false, pageSlug = "" } = {
   );
 
   const peopleHost = people.length > 0;
+  const travelsPage = pageSlug === "initiatives/travels";
   const costaRica = /costa rica/i.test(title);
-  const filterOfHopeCuba = /cuba/i.test(title);
+  const mediaDuo = costaRica || travelsPage;
+  const filterOfHopeCuba = /cuba/i.test(title) && !travelsPage;
   const vision2025 = /vision 2025/i.test(title);
   const { videos, images } = splitMedia(media);
   const captions = rest.filter(isShortCaption);
@@ -943,11 +957,11 @@ function sectionCard(section, people, { useCarousel = false, pageSlug = "" } = {
     const merged = splitMedia([...media, ...inlineMedia]);
     const teamExperiences = pageSlug === "initiatives/leadership/team-experiences";
     const showcase =
-      !costaRica &&
+      !mediaDuo &&
       !teamExperiences &&
       (merged.videos.filter((n) => classList(n).includes("youtube-embed--short")).length >= 2 ||
         (merged.videos.length >= 3 && merged.images.length >= 2));
-    if (costaRica) {
+    if (mediaDuo) {
       rail = filterOfHopeCostaRicaRail(merged.videos, merged.images);
       blocks = wrapH3Blocks(prose);
       layout = "essay";
@@ -991,7 +1005,7 @@ function sectionCard(section, people, { useCarousel = false, pageSlug = "" } = {
     layout = "banded";
   } else if (images.length + videos.length >= 2 && measureText(rest)) {
     const parts = splitProseAndExtra(rest);
-    if (costaRica) {
+    if (mediaDuo) {
       rail = filterOfHopeCostaRicaRail(videos, images);
       blocks = wrapH3Blocks(parts.prose);
       extra = parts.extra;
@@ -1009,7 +1023,7 @@ function sectionCard(section, people, { useCarousel = false, pageSlug = "" } = {
     }
   } else if (images.length + videos.length > 0 && measureText(rest)) {
     const parts = splitProseAndExtra(rest);
-    if (costaRica) {
+    if (mediaDuo) {
       rail = filterOfHopeCostaRicaRail(videos, images);
       blocks = wrapH3Blocks(parts.prose);
       extra = parts.extra;
@@ -1131,7 +1145,8 @@ export function rehypeEntryCards() {
         heading,
         body,
         title,
-        person: !linked && isPersonHeading(title),
+        person:
+          pageSlug !== "initiatives/travels" && !linked && isPersonHeading(title),
         empty: body.every(isBlank),
       });
     }
