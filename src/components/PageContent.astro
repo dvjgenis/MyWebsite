@@ -272,18 +272,12 @@ const hasHero = Boolean(heroImage);
       img.setAttribute("draggable", "false");
     });
     document.querySelectorAll(".site-carousel--image .site-carousel-track").forEach((track) => {
+      if (track.dataset.mediaDragLocked === "true") return;
+      track.dataset.mediaDragLocked = "true";
       track.addEventListener(
         "wheel",
         (event) => {
           if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) event.preventDefault();
-        },
-        { passive: false },
-      );
-      track.addEventListener(
-        "pointerdown",
-        (event) => {
-          if (event.target.closest(".site-carousel-btn")) return;
-          event.preventDefault();
         },
         { passive: false },
       );
@@ -416,8 +410,41 @@ const hasHero = Boolean(heroImage);
       if (idx >= 0) setActive(idx, true);
     };
 
-    window.addEventListener("hashchange", () => goToId(location.hash.slice(1)));
+    const trackScrollable = getComputedStyle(track).overflowX !== "hidden";
+
+    if (!root.dataset.hashBound) {
+      root.dataset.hashBound = "true";
+      window.addEventListener("hashchange", () => goToId(location.hash.slice(1)));
+    }
     const initial = slideIndexForId(location.hash.slice(1));
-    requestAnimationFrame(() => setActive(initial >= 0 ? initial : 0, true));
+    requestAnimationFrame(() => setActive(initial >= 0 ? initial : 0, trackScrollable));
+  }
+
+  if (!window.__iframeFocusGuard) {
+    window.__iframeFocusGuard = true;
+    document.addEventListener(
+      "pointerdown",
+      (event) => {
+        const embed = event.target instanceof Element ? event.target.closest(".youtube-embed") : null;
+        if (embed instanceof HTMLElement) embed.dataset.allowFocus = "true";
+      },
+      true,
+    );
+    const releaseVideoFocus = (frame) => {
+      if (!(frame instanceof HTMLIFrameElement)) return;
+      const embed = frame.closest(".youtube-embed");
+      if (embed instanceof HTMLElement && embed.dataset.allowFocus === "true") return;
+      frame.tabIndex = -1;
+      if (document.activeElement !== frame) return;
+      const x = window.scrollX;
+      const y = window.scrollY;
+      frame.blur();
+      if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
+    };
+    document.addEventListener("focusin", (event) => releaseVideoFocus(event.target), true);
+    document.addEventListener("focus", (event) => releaseVideoFocus(event.target), true);
+    const releaseAll = () => document.querySelectorAll("iframe").forEach((frame) => releaseVideoFocus(frame));
+    releaseAll();
+    window.addEventListener("load", releaseAll);
   }
 </script>

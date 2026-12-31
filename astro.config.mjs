@@ -57,6 +57,7 @@ function youtubeEmbed(id, short = false) {
         properties: {
           src: `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1`,
           title: "YouTube video",
+          tabIndex: -1,
           loading: "lazy",
           allow:
             "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",

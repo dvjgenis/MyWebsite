@@ -13,6 +13,7 @@ const { id, title, class: className } = Astro.props;
     src={`https://www.youtube-nocookie.com/embed/${id}`}
     title={title ?? "YouTube video"}
     class="w-full h-full"
+    tabindex="-1"
     loading="lazy"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen

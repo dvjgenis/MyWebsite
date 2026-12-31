@@ -1,0 +1,109 @@
+---
+import Base from "../layouts/Base.astro";
+import PageContent from "./PageContent.astro";
+import ColorTile from "./ColorTile.astro";
+import ResumePill from "./ResumePill.astro";
+import VisitedMap from "./VisitedMap.astro";
+import { getPageBySlug, getPageData } from "../lib/pages";
+import { getSiblings, pageCrumbs } from "../data/navigation";
+import { leadershipTiles } from "../data/tiles";
+
+interface Props {
+  slug: string;
+}
+
+const { slug: pageSlug } = Astro.props;
+
+const result = await getPageBySlug(pageSlug);
+if (!result) return Astro.redirect("/404");
+const { page, Content } = result;
+const crumb = pageCrumbs[pageSlug];
+const siblings = getSiblings(pageSlug);
+const isLeadershipHub = pageSlug === "initiatives/leadership";
+const isSpeakingHub = pageSlug === "initiatives/speaking";
+const isAbroadHub = pageSlug === "initiatives/abroad";
+const showResumePill = pageSlug === "about/education" || pageSlug === "initiatives/work";
+const showVisitedMap = pageSlug === "initiatives/travels";
+
+const leadershipCards = isLeadershipHub
+  ? await Promise.all(
+      leadershipTiles.map(async (tile) => ({
+        ...tile,
+        image: (await getPageData(tile.href.replace(/^\/|\/$/g, "")))?.heroImage,
+      })),
+    )
+  : [];
+
+const citlCard = isSpeakingHub
+  ? {
+      title: "CITL Student Quick Takes series",
+      description:
+        (await getPageData("initiatives/speaking/citl"))?.description?.slice(0, 140) ??
+        "Conversations with Illinois students about learning, courses, and careers.",
+      href: "/initiatives/speaking/citl/",
+      image: (await getPageData("initiatives/speaking/citl"))?.heroImage,
+      tone: "initiatives" as const,
+      bg: "#d97830",
+    }
+  : null;
+
+const abroadCard = isAbroadHub
+  ? {
+      title: "Abroad Resources",
+      description:
+        (await getPageData("initiatives/abroad/resources"))?.description?.slice(0, 140) ??
+        "Guides, tools, and notes from a semester abroad.",
+      href: "/initiatives/abroad/resources/",
+      image: (await getPageData("initiatives/abroad/resources"))?.heroImage,
+      tone: "initiatives" as const,
+      bg: "#b85a22",
+    }
+  : null;
+---
+
+<Base
+  title={page.data.title}
+  description={page.data.description}
+  section={crumb?.section}
+  parent={crumb ? { label: crumb.label, href: crumb.href } : undefined}
+  image={page.data.heroImage}
+>
+  <PageContent
+    page={page}
+    Content={Content}
+    parent={siblings.parent ?? (crumb ? { label: crumb.label, href: crumb.href } : undefined)}
+    prev={siblings.prev}
+    next={siblings.next}
+  >
+    {showResumePill && <ResumePill slot="hero-actions" />}
+    {showVisitedMap && <VisitedMap slot="after-intro" />}
+    {
+      isLeadershipHub && (
+        <section slot="after-intro" class="hub-continue" aria-label="Leadership program pages">
+          <p class="hub-continue-kicker">Program pages</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {leadershipCards.map((card, i) => (
+              <ColorTile {...card} delay={i * 40} dense />
+            ))}
+          </div>
+        </section>
+      )
+    }
+    {
+      citlCard && (
+        <section slot="after-intro" class="hub-continue" aria-label="Related speaking page">
+          <p class="hub-continue-kicker">Featured series</p>
+          <ColorTile {...citlCard} dense />
+        </section>
+      )
+    }
+    {
+      abroadCard && (
+        <section slot="after-intro" class="hub-continue" aria-label="Study abroad resources">
+          <p class="hub-continue-kicker">Continue</p>
+          <ColorTile {...abroadCard} dense />
+        </section>
+      )
+    }
+  </PageContent>
+</Base>

@@ -89,42 +89,42 @@ Each site page is a **self-contained folder**: Markdown copy, frontmatter, and i
 ├── public/                      # Static files (favicon, CNAME, synced images)
 │   └── images/                  # Generated from src/content (npm run sync:media)
 ├── src/
-│   ├── content/
-│   │   ├── pages/               # One folder per page
-│   │   │   ├── home/
-│   │   │   │   ├── index.md
-│   │   │   │   └── media/       # Page-owned images
-│   │   │   ├── about/
-│   │   │   │   ├── index.md
-│   │   │   │   ├── media/
-│   │   │   │   ├── background/
-│   │   │   │   │   ├── index.md
-│   │   │   │   │   └── media/
-│   │   │   │   └── …
-│   │   │   └── initiatives/     # Same pattern (work, abroad, leadership, …)
-│   │   └── shared/
-│   │       └── media/           # Cross-page images (logos, reused heroes)
-│   ├── components/              # Astro & React UI
-│   ├── data/                    # Navigation, tiles, redirects
+│   ├── content/pages/           # Markdown + media, same tree as the site map
+│   │   ├── home/
+│   │   ├── about/{background,education,hobbies,resources}/
+│   │   ├── initiatives/{work,projects,speaking,abroad,awards,leadership,travels}/
+│   │   ├── contact/
+│   │   └── timeline/
+│   ├── pages/                   # Astro routes — one folder per page (mirrors the site map)
+│   │   ├── index.astro          # Home
+│   │   ├── about/               # About hub + subpages
+│   │   ├── initiatives/         # Initiatives hub + subpages
+│   │   ├── contact/
+│   │   ├── timeline/
+│   │   └── 404.astro
+│   ├── components/              # Shared UI (ContentPage renders Markdown pages)
+│   ├── data/                    # Navigation, tiles, crumbs, redirects
 │   ├── layouts/
 │   ├── lib/                     # Rehype entry cards, helpers
-│   ├── pages/                   # Astro routes ([...slug], hubs, home)
 │   └── styles/
 ├── scripts/
 │   ├── sync-page-media.mjs      # content/**/media → public/images
 │   ├── organize-media.mjs       # dedupe & assign images to pages
 │   └── extract-export.mjs       # Google Sites → Markdown
 ├── vercel.json                  # Vercel build: Astro → dist/
-├── archive/                       # Local-only context & unused media (gitignored)
+├── archive/                     # Local-only context & unused media (gitignored)
 └── .github/workflows/           # CI build check (Vercel handles production)
 ```
+
+`src/content/pages/` and `src/pages/` use the **same folders** as the live site (Home, About, Initiatives, Contact, Timeline). Markdown copy lives in content; the matching Astro file is the route.
 
 ### Adding or editing a page
 
 1. Create or edit `src/content/pages/{slug}/index.md` with a matching `slug:` in frontmatter.
 2. Put images in `src/content/pages/{slug}/media/`.
 3. Reference them as `/images/{slug}/filename.jpg` in frontmatter or markdown.
-4. Run `npm run dev` (sync runs automatically).
+4. Add `src/pages/{slug}/index.astro` that renders `<ContentPage slug="{slug}" />` (hubs like Home, About, Initiatives, and Contact have custom Astro files instead).
+5. Run `npm run dev` (sync runs automatically).
 
 ### Site Map
 
@@ -132,10 +132,10 @@ Each site page is a **self-contained folder**: Markdown copy, frontmatter, and i
 | --- | --- |
 | `/` | Home |
 | `/about/` | About hub — Background, Education, Hobbies, Resources |
-| `/initiatives/` | Initiatives hub — Work, Projects, Speaking, Leadership, Abroad, Awards |
+| `/initiatives/` | Initiatives hub — Work, Projects, Speaking, Abroad, Awards, Travels |
+| `/initiatives/leadership/` | Leadership Certification (under Awards) |
 | `/contact/` | Contact |
-
-Nested pages mirror the original Google Sites hierarchy (leadership sub-pages, study abroad resources, CITL speaking series, etc.).
+| `/timeline/` | Life timeline (linked from Contact) |
 
 ---
 

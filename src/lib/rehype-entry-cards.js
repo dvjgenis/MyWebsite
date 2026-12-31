@@ -370,13 +370,47 @@ function nodeHasCarousel(nodes) {
   );
 }
 
+function countryNameFromTitle(title) {
+  return title.trim().replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
+}
+
+const COUNTRY_FLAGS = {
+  qatar: "🇶🇦",
+  "united arab emirates": "🇦🇪",
+  "costa rica": "🇨🇷",
+  cuba: "🇨🇺",
+  germany: "🇩🇪",
+  switzerland: "🇨🇭",
+  poland: "🇵🇱",
+  austria: "🇦🇹",
+  morocco: "🇲🇦",
+  "united kingdom": "🇬🇧",
+  gibraltar: "🇬🇮",
+  sweden: "🇸🇪",
+  france: "🇫🇷",
+  spain: "🇪🇸",
+  canada: "🇨🇦",
+  "united states": "🇺🇸",
+  philippines: "🇵🇭",
+};
+
+function prependCountryFlag(headingNode, title) {
+  const flag = COUNTRY_FLAGS[countryNameFromTitle(title)];
+  if (!flag) return;
+  const text = nodeText(headingNode).trim();
+  headingNode.children = [
+    el("span", { className: ["entry-flag"], "aria-hidden": "true" }, [{ type: "text", value: flag }]),
+    { type: "text", value: ` ${text}` },
+  ];
+}
+
 function isCountryHeading(title) {
-  const t = title.trim().replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const t = countryNameFromTitle(title);
   if (/^(costa\s+rica|united\s+arab\s+emirates|united\s+states|united\s+kingdom|new\s+zealand|south\s+africa|south\s+korea|north\s+macedonia|el\s+salvador|sri\s+lanka|papua\s+new\s+guinea)$/i.test(t)) {
     return true;
   }
   if (/^(weeklong family visit)$/i.test(t)) return false;
-  return /^(philippines|qatar|cuba|canada|europe|germany|france|spain|sweden|poland|austria|morocco|switzerland)$/i.test(t);
+  return /^(philippines|qatar|cuba|canada|europe|germany|france|spain|sweden|poland|austria|morocco|switzerland|gibraltar)$/i.test(t);
 }
 
 function isPersonHeading(title) {
@@ -885,8 +919,10 @@ function sectionCard(section, people, { useCarousel = false, pageSlug = "" } = {
 
   const peopleHost = people.length > 0;
   const travelsPage = pageSlug === "initiatives/travels";
+  const travelCard = travelsPage && !peopleHost;
+  if (travelCard || COUNTRY_FLAGS[countryNameFromTitle(title)]) prependCountryFlag(section.heading, title);
   const costaRica = /costa rica/i.test(title);
-  const mediaDuo = costaRica || travelsPage;
+  const mediaDuo = costaRica && !travelsPage;
   const filterOfHopeCuba = /cuba/i.test(title) && !travelsPage;
   const vision2025 = /vision 2025/i.test(title);
   const { videos, images } = splitMedia(media);
@@ -912,7 +948,13 @@ function sectionCard(section, people, { useCarousel = false, pageSlug = "" } = {
   const aiToolEntry =
     !peopleHost && compact && !photoOnly && isAiToolEntry(title) && images.length === 1 && videos.length === 0;
   const solo =
-    compact && !photoOnly && images.length === 1 && videos.length === 0 && !schoolQuadEntry && !aiToolEntry;
+    compact &&
+    !photoOnly &&
+    !travelCard &&
+    images.length === 1 &&
+    videos.length === 0 &&
+    !schoolQuadEntry &&
+    !aiToolEntry;
   const blocked = rest.filter((n) => isElement(n, "h3")).length >= 2;
   const abroadTools = pageSlug === "initiatives/abroad/resources" && blocked;
   const longEssay = textParagraphCount(rest) >= 3 || measureText(rest).length > 1600;
@@ -927,6 +969,10 @@ function sectionCard(section, people, { useCarousel = false, pageSlug = "" } = {
     rail = images;
     blocks = wrapH3Blocks(rest);
     layout = "profile";
+  } else if (travelCard) {
+    rail = images.length > 1 ? maybeCarousel("image", images, true) : flattenMedia(images);
+    blocks = wrapH3Blocks(rest);
+    layout = "compact";
   } else if (photoOnly) {
     rail = images;
     layout = "photo";
@@ -1074,7 +1120,7 @@ function sectionCard(section, people, { useCarousel = false, pageSlug = "" } = {
 
   const classes = ["entry-card"];
   if (peopleHost) classes.push("entry-card--host");
-  if (compact && !photoOnly) classes.push("entry-card--compact");
+  if ((compact && !photoOnly) || travelCard) classes.push("entry-card--compact");
   if (solo) classes.push("entry-card--solo");
   if (layout === "photo") classes.push("entry-card--photo");
   if (layout === "captions") classes.push("entry-card--captions");
@@ -1096,7 +1142,7 @@ function sectionCard(section, people, { useCarousel = false, pageSlug = "" } = {
     pageSlug === "about/resources" && !peopleHost && isWeekdayFoodTitle(title);
 
   return {
-    mosaic: (photoOnly || (compact && !solo)) && !illinoisResource && !foodDeal,
+    mosaic: travelCard || ((photoOnly || (compact && !solo)) && !illinoisResource && !foodDeal),
     illinoisCarousel: illinoisResource,
     foodCarousel: foodDeal,
     card: el(

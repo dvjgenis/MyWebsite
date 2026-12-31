@@ -66,6 +66,26 @@ const ogImage = image
         }
       } catch (e) {}
     </script>
+    <script is:inline>
+      try {
+        const nav = performance.getEntriesByType("navigation")[0];
+        history.scrollRestoration = "manual";
+        if (nav && nav.type === "reload") {
+          const pinTop = () => {
+            if (history.state && typeof history.state === "object") {
+              history.replaceState({ ...history.state, scrollX: 0, scrollY: 0 }, "");
+            }
+            if (scrollX !== 0 || scrollY !== 0) scrollTo(0, 0);
+          };
+          pinTop();
+          document.addEventListener("DOMContentLoaded", pinTop);
+          addEventListener("load", () => {
+            pinTop();
+            requestAnimationFrame(pinTop);
+          });
+        }
+      } catch (e) {}
+    </script>
     <ClientRouter />
   </head>
   <body class="min-h-dvh flex flex-col">

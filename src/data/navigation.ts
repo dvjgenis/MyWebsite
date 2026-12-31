@@ -170,6 +170,66 @@ const siblingGroups: { parent: { label: string; href: string }; items: SiblingIt
   },
 ];
 
+/** Breadcrumb parent + section label for every content page (mirrors src/pages/). */
+export const pageCrumbs: Record<string, { label: string; href: string; section: string }> = {
+  "about/background": { label: "About Me", href: "/about/", section: "Background" },
+  "about/education": { label: "About Me", href: "/about/", section: "Education" },
+  "about/hobbies": { label: "About Me", href: "/about/", section: "Hobbies & Involvements" },
+  "about/resources": { label: "About Me", href: "/about/", section: "Resources I Love" },
+  "initiatives/work": { label: "Initiatives", href: "/initiatives/", section: "Work Experience" },
+  "initiatives/projects": { label: "Initiatives", href: "/initiatives/", section: "Volunteerism & Projects" },
+  "initiatives/speaking": { label: "Initiatives", href: "/initiatives/", section: "Speaking Engagements" },
+  "initiatives/speaking/citl": {
+    label: "Speaking Engagements",
+    href: "/initiatives/speaking/",
+    section: "CITL Student Quick Takes series",
+  },
+  "initiatives/leadership": {
+    label: "Awards & Certifications",
+    href: "/initiatives/awards/",
+    section: "Leadership Certification",
+  },
+  "initiatives/travels": { label: "Initiatives", href: "/initiatives/", section: "Travels" },
+  "initiatives/leadership/personal-development-plan": {
+    label: "Leadership Certification",
+    href: "/initiatives/leadership/",
+    section: "Personal Development Plan",
+  },
+  "initiatives/leadership/trainings": {
+    label: "Leadership Certification",
+    href: "/initiatives/leadership/",
+    section: "Trainings & Workshops",
+  },
+  "initiatives/leadership/i-programs": {
+    label: "Leadership Certification",
+    href: "/initiatives/leadership/",
+    section: "I-Programs",
+  },
+  "initiatives/leadership/team-experiences": {
+    label: "Leadership Certification",
+    href: "/initiatives/leadership/",
+    section: "Team Experiences",
+  },
+  "initiatives/leadership/coursework": {
+    label: "Leadership Certification",
+    href: "/initiatives/leadership/",
+    section: "Leadership Coursework",
+  },
+  "initiatives/leadership/certificate-coach": {
+    label: "Leadership Certification",
+    href: "/initiatives/leadership/",
+    section: "Leadership Certificate Coach",
+  },
+  "initiatives/leadership/cumulative-reflection": {
+    label: "Leadership Certification",
+    href: "/initiatives/leadership/",
+    section: "Cumulative Reflection",
+  },
+  "initiatives/abroad": { label: "Initiatives", href: "/initiatives/", section: "Study Abroad" },
+  "initiatives/abroad/resources": { label: "Study Abroad", href: "/initiatives/abroad/", section: "Abroad Resources" },
+  "initiatives/awards": { label: "Initiatives", href: "/initiatives/", section: "Awards & Certifications" },
+};
+
 export function getSiblings(slug: string) {
   for (const group of siblingGroups) {
     const index = group.items.findIndex((item) => item.slug === slug);
