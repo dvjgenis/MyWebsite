@@ -208,7 +208,7 @@ function injectAfterHeading(lines, headingIdx, snippets) {
     insertAt < lines.length &&
     (/^!\[.*\]\([^)]+\)/.test(lines[insertAt].trim()) ||
       /^youtube:[A-Za-z0-9_-]{11}$/.test(lines[insertAt].trim()) ||
-      lines[insertAt].includes("youtube-nocookie.com/embed/"))
+      lines[insertAt].includes("/embed/"))
   ) {
     insertAt++;
     while (insertAt < lines.length && /^\s*$/.test(lines[insertAt])) insertAt++;

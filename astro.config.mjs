@@ -57,10 +57,9 @@ function youtubeEmbed(id, short = false) {
         type: "element",
         tagName: "iframe",
         properties: {
-          src: `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1`,
+          src: `https://www.youtube.com/embed/${id}?rel=0`,
           title: "YouTube video",
           tabIndex: -1,
-          loading: "lazy",
           allow:
             "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
           allowFullScreen: true,
@@ -166,7 +165,7 @@ export default defineConfig({
   redirects: withSlashVariants(googleSitesRedirects),
   markdown: {
     // Rehype plugins run at markdown compile time; restart `astro dev` after editing them.
-    // cache-bust: education titles, first school open (2026-12-31d)
+    // cache-bust: youtube.com embeds + lightbox (2026-12-31f)
     rehypePlugins: [
       rehypeYoutubeEmbeds,
       rehypeMatchTocIds,

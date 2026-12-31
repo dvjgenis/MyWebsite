@@ -86,7 +86,29 @@ function bindResourceSearch() {
   input.addEventListener("input", applyResourceFilters);
 }
 
+function youtubeEmbedSrc(id, extra = {}) {
+  const url = new URL(`https://www.youtube.com/embed/${id}`);
+  url.searchParams.set("rel", "0");
+  url.searchParams.set("enablejsapi", "1");
+  url.searchParams.set("origin", location.origin);
+  for (const [key, value] of Object.entries(extra)) url.searchParams.set(key, value);
+  return url.toString();
+}
+
 function bindYoutube() {
+  document.querySelectorAll("iframe[src*='youtube.com/embed'], iframe[src*='youtube-nocookie.com/embed']").forEach((iframe) => {
+    if (!(iframe instanceof HTMLIFrameElement)) return;
+    try {
+      const url = new URL(iframe.src);
+      const id = url.pathname.split("/").pop() || "";
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      if (url.hostname === "www.youtube.com" && url.searchParams.get("origin") === location.origin) return;
+      iframe.src = youtubeEmbedSrc(id);
+    } catch {
+      /* ignore malformed embed URLs */
+    }
+  });
   document.querySelectorAll("[data-youtube-play]").forEach((button) => {
     if (!(button instanceof HTMLElement) || button.dataset.ready === "true") return;
     button.dataset.ready = "true";
@@ -95,7 +117,7 @@ function bindYoutube() {
       const wrap = button.closest(".youtube-embed");
       if (!id || !(wrap instanceof HTMLElement)) return;
       const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&autoplay=1`;
+      iframe.src = youtubeEmbedSrc(id, { autoplay: "1" });
       iframe.title = "YouTube video";
       iframe.tabIndex = -1;
       iframe.allow =
@@ -108,29 +130,77 @@ function bindYoutube() {
   });
 }
 
+const ZOOM_SELECTOR = [
+  "[data-gallery-src]",
+  ".entry-media img",
+  ".page-header-photo img",
+  ".contact-portrait img",
+  ".contact-portrait-img",
+  ".essay-figure img",
+  ".spread-figure img",
+  ".site-carousel--image img",
+].join(", ");
+
+function zoomSrc(el) {
+  if (el.hasAttribute("data-gallery-src")) return el.getAttribute("data-gallery-src") || "";
+  const img = el.tagName === "IMG" ? el : el.querySelector("img");
+  return img instanceof HTMLImageElement ? img.getAttribute("src") || img.currentSrc || "" : "";
+}
+
+function zoomAlt(el) {
+  if (el.hasAttribute("data-gallery-alt")) return el.getAttribute("data-gallery-alt") || "";
+  const img = el.tagName === "IMG" ? el : el.querySelector("img");
+  return img instanceof HTMLImageElement ? img.getAttribute("alt") || "" : "";
+}
+
+function zoomCaption(el) {
+  if (el.hasAttribute("data-gallery-caption")) return el.getAttribute("data-gallery-caption") || "";
+  return zoomAlt(el);
+}
+
+function isZoomable(el) {
+  if (!(el instanceof HTMLElement)) return false;
+  if (el.closest(".lightbox, .color-tile, .site-header, nav, footer, .resource-grid, .contact-connect-card")) {
+    return false;
+  }
+  if (el.tagName === "IMG" && el.closest("[data-gallery-src]")) return false;
+  return Boolean(zoomSrc(el));
+}
+
+function collectZoomables() {
+  return [...document.querySelectorAll(ZOOM_SELECTOR)].filter(isZoomable);
+}
+
 function bindGallery() {
-  const gallery = document.querySelector("[data-photo-gallery], [data-essay-gallery]");
   const lightbox = document.querySelector("[data-lightbox]");
-  if (!(gallery instanceof HTMLElement) || !(lightbox instanceof HTMLElement)) return;
-  if (gallery.dataset.ready === "true") return;
-  gallery.dataset.ready = "true";
-  const items = [...gallery.querySelectorAll("[data-gallery-src]")];
+  if (!(lightbox instanceof HTMLElement)) return;
+  collectZoomables().forEach((el) => el.classList.add("is-zoomable"));
+  if (lightbox.dataset.ready === "true") return;
+  lightbox.dataset.ready = "true";
+
   const image = lightbox.querySelector("[data-lightbox-image]");
   const caption = lightbox.querySelector("[data-lightbox-caption]");
   const dialog = lightbox.querySelector(".lightbox-dialog");
+  const nav = lightbox.querySelector(".lightbox-nav");
+  let items = [];
   let index = 0;
   let lastFocus = null;
 
   const show = (next) => {
+    if (!items.length) return;
     index = (next + items.length) % items.length;
     const item = items[index];
     if (!(item instanceof HTMLElement) || !(image instanceof HTMLImageElement)) return;
-    image.src = item.getAttribute("data-gallery-src") || "";
-    image.alt = item.getAttribute("data-gallery-alt") || "";
-    if (caption) caption.textContent = item.getAttribute("data-gallery-caption") || "";
+    image.src = zoomSrc(item);
+    image.alt = zoomAlt(item);
+    if (caption) caption.textContent = zoomCaption(item);
+    if (nav instanceof HTMLElement) nav.hidden = items.length < 2;
   };
 
-  const open = (next) => {
+  const open = (hit) => {
+    items = collectZoomables();
+    const next = items.indexOf(hit);
+    if (next < 0) return;
     lastFocus = document.activeElement;
     show(next);
     lightbox.hidden = false;
@@ -141,11 +211,30 @@ function bindGallery() {
   const close = () => {
     lightbox.hidden = true;
     document.body.classList.remove("nav-open");
+    if (image instanceof HTMLImageElement) image.src = "";
     if (lastFocus instanceof HTMLElement) lastFocus.focus();
   };
 
-  items.forEach((item, i) => {
-    item.addEventListener("click", () => open(i));
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target || target.closest(".lightbox")) return;
+      const hit = target.closest(ZOOM_SELECTOR);
+      if (!hit || !isZoomable(hit)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      open(hit);
+    },
+    true,
+  );
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const hit = event.target;
+    if (!(hit instanceof HTMLElement) || hit.closest(".lightbox")) return;
+    if (!hit.matches(ZOOM_SELECTOR) || !isZoomable(hit)) return;
+    event.preventDefault();
+    open(hit);
   });
   lightbox.querySelector("[data-lightbox-close]")?.addEventListener("click", close);
   lightbox.querySelector("[data-lightbox-prev]")?.addEventListener("click", () => show(index - 1));

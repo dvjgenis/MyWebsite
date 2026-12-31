@@ -39,17 +39,3 @@ const { photos, label = "Photo gallery" } = Astro.props;
     ))
   }
 </div>
-
-<div class="lightbox" data-lightbox hidden>
-  <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" tabindex="-1">
-    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close photo">
-      Close
-    </button>
-    <img data-lightbox-image alt="" />
-    <p class="lightbox-caption" id="lightbox-caption" data-lightbox-caption></p>
-    <div class="lightbox-nav">
-      <button type="button" class="lightbox-prev" data-lightbox-prev aria-label="Previous photo">Previous</button>
-      <button type="button" class="lightbox-next" data-lightbox-next aria-label="Next photo">Next</button>
-    </div>
-  </div>
-</div>

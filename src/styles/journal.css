@@ -968,6 +968,27 @@
     margin-top: var(--space-2);
   }
 
+  .lightbox-nav[hidden] {
+    display: none;
+  }
+
+  .is-zoomable,
+  .photo-gallery-item,
+  .entry-media img,
+  .page-header-photo img,
+  .contact-portrait img,
+  .contact-portrait-img,
+  .essay-figure img,
+  .spread-figure img,
+  .site-carousel--image img {
+    cursor: zoom-in;
+  }
+
+  .resource-grid .entry-media img,
+  .color-tile img {
+    cursor: inherit;
+  }
+
   .person-grid {
     display: grid;
     gap: var(--space-2);

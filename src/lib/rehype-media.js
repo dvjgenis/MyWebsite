@@ -63,10 +63,9 @@ function youtubeIframe(id) {
     type: "element",
     tagName: "iframe",
     properties: {
-      src: `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1`,
+      src: `https://www.youtube.com/embed/${id}?rel=0`,
       title: "YouTube video",
       tabIndex: -1,
-      loading: "lazy",
       allow:
         "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
       allowFullScreen: true,

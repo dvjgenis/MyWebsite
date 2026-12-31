@@ -45,6 +45,7 @@ const ogImage = image
     <meta name="description" content={pageDesc} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#faf7f2" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDesc} />
     <meta property="og:type" content="website" />
@@ -117,6 +118,19 @@ const ogImage = image
       <slot />
     </main>
     {!hideFooter && <Footer class={flushFooter ? "mt-0" : "mt-16"} compact={flushFooter} />}
+    <div class="lightbox" data-lightbox hidden>
+      <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" tabindex="-1">
+        <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close photo">
+          Close
+        </button>
+        <img data-lightbox-image alt="" />
+        <p class="lightbox-caption" id="lightbox-caption" data-lightbox-caption></p>
+        <div class="lightbox-nav">
+          <button type="button" class="lightbox-prev" data-lightbox-prev aria-label="Previous photo">Previous</button>
+          <button type="button" class="lightbox-next" data-lightbox-next aria-label="Next photo">Next</button>
+        </div>
+      </div>
+    </div>
     <Analytics />
     <script>
       import { bindSiteUi } from "../lib/site-ui.js";

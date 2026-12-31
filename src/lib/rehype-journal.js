@@ -594,34 +594,7 @@ function abroadGallery(nodes, slug) {
     { className: ["photo-gallery"], "data-photo-gallery": "true", "aria-label": "Study abroad highlights" },
     photos,
   );
-  const lightbox = el("div", { className: ["lightbox"], "data-lightbox": "true", hidden: true }, [
-    el(
-      "div",
-      {
-        className: ["lightbox-dialog"],
-        role: "dialog",
-        "aria-modal": "true",
-        "aria-labelledby": "lightbox-caption",
-        tabIndex: -1,
-      },
-      [
-        el("button", { type: "button", className: ["lightbox-close"], "data-lightbox-close": "true", "aria-label": "Close photo" }, [
-          { type: "text", value: "Close" },
-        ]),
-        el("img", { "data-lightbox-image": "true", alt: "" }),
-        el("p", { className: ["lightbox-caption"], id: "lightbox-caption", "data-lightbox-caption": "true" }),
-        el("div", { className: ["lightbox-nav"] }, [
-          el("button", { type: "button", className: ["lightbox-prev"], "data-lightbox-prev": "true" }, [
-            { type: "text", value: "Previous" },
-          ]),
-          el("button", { type: "button", className: ["lightbox-next"], "data-lightbox-next": "true" }, [
-            { type: "text", value: "Next" },
-          ]),
-        ]),
-      ],
-    ),
-  ]);
-  nodes.splice(highlightStart + 1, i - highlightStart - 1, gallery, lightbox);
+  nodes.splice(highlightStart + 1, i - highlightStart - 1, gallery);
 
   const reflectionIndex = nodes.findIndex((n) => /cumulative reflection/i.test(cardTitle(n) || nodeText(n)));
   if (reflectionIndex >= 0 && classList(nodes[reflectionIndex]).includes("entry-card")) {
