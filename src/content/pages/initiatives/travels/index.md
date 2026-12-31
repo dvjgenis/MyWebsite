@@ -42,9 +42,9 @@ I went to Abu Dhabi for [ISMIR 2026](https://ismir2026.ismir.net/) to present [H
 
 ## Costa Rica (March 2026)
 
-![](/images/initiatives/travels/costa-rica-04.jpg)
-
 ![](/images/initiatives/travels/costa-rica-06.jpg)
+
+![](/images/initiatives/travels/costa-rica-04.jpg)
 
 ![](/images/initiatives/travels/costa-rica-05.jpg)
 
@@ -102,16 +102,13 @@ Over spring break 2025, I went house to house with [Filter of Hope](https://filt
 
 ## Germany (April 2024)
 
-![](/images/initiatives/travels/germany-11.jpg)
 ![](/images/initiatives/abroad/52d928f457c36c21184cfbdf6d3e7838.jpg)
-![](/images/initiatives/abroad/e05d38e45e80ce6ccaa4cc3c491cc9b1.jpg)
+![](/images/initiatives/travels/germany-11.jpg)
 ![](/images/initiatives/travels/germany-01.jpg)
 ![](/images/initiatives/travels/germany-08.jpg)
 ![](/images/initiatives/travels/germany-15.jpg)
 ![](/images/initiatives/travels/germany-02.jpg)
-![](/images/initiatives/travels/germany-14.jpg)
 ![](/images/initiatives/travels/germany-13.jpg)
-![](/images/initiatives/travels/germany-03.jpg)
 ![](/images/initiatives/travels/germany-04.jpg)
 ![](/images/initiatives/travels/germany-05.jpg)
 ![](/images/initiatives/travels/germany-06.jpg)
@@ -126,8 +123,6 @@ I got to Munich just in time for [Frühlingsfest](https://www.muenchen.de/en/eve
 ## Switzerland (April 2024)
 
 ![](/images/initiatives/travels/switzerland-11.jpg)
-
-![](/images/initiatives/abroad/3b2499e3773474053adcb32319bacaa4.jpg)
 
 ![](/images/initiatives/travels/switzerland-06.jpg)
 
@@ -157,9 +152,9 @@ Near the end of my semester abroad, I stopped in Lausanne and Geneva to catch up
 
 ## Poland (March 2024)
 
-![](/images/initiatives/travels/poland-01.jpg)
-
 ![](/images/initiatives/abroad/c363d936ac7d546e2148b7e4eb269894.jpg)
+
+![](/images/initiatives/travels/poland-01.jpg)
 
 ![](/images/initiatives/travels/poland-11.jpg)
 
@@ -195,9 +190,9 @@ I took an overnight trip to Kraków, with day trips to the mountains in Zakopane
 
 ## Austria (March 2024)
 
-![](/images/initiatives/travels/austria-11.jpg)
-
 ![](/images/initiatives/abroad/8339764e11f2297da27c9c5000edecc4.jpg)
+
+![](/images/initiatives/travels/austria-11.jpg)
 
 ![](/images/initiatives/travels/austria-08.jpg)
 
@@ -227,8 +222,8 @@ When my trip to El Caminito del Rey fell through, I booked a last-minute flight 
 
 ## Morocco (March 2024)
 
-![](/images/initiatives/travels/morocco-05.jpg)
 ![](/images/initiatives/abroad/e97a6f8c6684c79efcc9af62dd227aa9.jpg)
+![](/images/initiatives/travels/morocco-05.jpg)
 ![](/images/initiatives/travels/morocco-16.jpg)
 ![](/images/initiatives/travels/morocco-26.jpg)
 ![](/images/initiatives/travels/morocco-03.jpg)
@@ -286,9 +281,9 @@ I took a day trip to Gibraltar on March 23 and stayed into the first hours of my
 
 ## Sweden (February 2024)
 
-![](/images/initiatives/travels/sweden-01.jpg)
+![](/images/initiatives/travels/sweden-16.jpg)
 
-![](/images/initiatives/abroad/da569c6c0aaaff1c708cd204d3eb576b.jpg)
+![](/images/initiatives/travels/sweden-01.jpg)
 
 ![](/images/initiatives/travels/sweden-03.jpg)
 
@@ -301,8 +296,6 @@ I took a day trip to Gibraltar on March 23 and stayed into the first hours of my
 ![](/images/initiatives/travels/sweden-09.jpg)
 
 ![](/images/initiatives/travels/sweden-10.jpg)
-
-![](/images/initiatives/travels/sweden-16.jpg)
 
 ![](/images/initiatives/travels/sweden-17.jpg)
 
@@ -326,15 +319,13 @@ I spent three days in Stockholm hostels catching up with old college friends and
 
 ## France (February 2024)
 
-![](/images/initiatives/travels/france-01.jpg)
+![](/images/initiatives/travels/france-09.jpg)
 
-![](/images/initiatives/abroad/7e4753a4b08c65f08c087e6a9d51714d.jpg)
+![](/images/initiatives/travels/france-01.jpg)
 
 ![](/images/initiatives/travels/france-11.jpg)
 
 ![](/images/initiatives/travels/france-06.jpg)
-
-![](/images/initiatives/travels/france-09.jpg)
 
 ![](/images/initiatives/travels/france-02.jpg)
 
@@ -356,6 +347,7 @@ I flew into Paris during my February break and had dinner with Sra. Barbas, my o
 
 ## Spain (January-May 2024)
 
+![](/images/initiatives/abroad/37ac600e46249d6eb8cd52040eb5ff14.jpg)
 ![](/images/initiatives/travels/spain-01.jpg)
 ![](/images/initiatives/abroad/cf06069eacd87230f92d1c731eb9aebd.jpg)
 ![](/images/initiatives/abroad/6e31e9bd98caeca3e8a0639108717256.jpg)
@@ -367,7 +359,6 @@ I flew into Paris during my February break and had dinner with Sra. Barbas, my o
 ![](/images/initiatives/abroad/453c40cc9122179ce077aea7ba07484f.jpg)
 ![](/images/initiatives/abroad/3457d35b29d321408d416d07b40abf40.jpg)
 ![](/images/initiatives/abroad/c2068896b60740608d1b6074c0843578.jpg)
-![](/images/initiatives/abroad/37ac600e46249d6eb8cd52040eb5ff14.jpg)
 ![](/images/initiatives/travels/spain-02.jpg)
 ![](/images/initiatives/travels/spain-03.jpg)
 
@@ -405,15 +396,14 @@ I landed at O'Hare at nine years old, and seeing so many different kinds of peop
 
 ## Philippines (2004-2013)
 
-![](/images/initiatives/travels/philippines-01.jpg)
 ![](/images/about/background/0c53e2d6a76de026e71c072c1c3a5c44.jpg)
+![](/images/initiatives/travels/philippines-01.jpg)
 ![](/images/about/background/eb510ed977bef4702c1bee97b19b16d8.jpg)
 ![](/images/about/background/6ac116e063841468080a127dfa241bc1.jpg)
 ![](/images/initiatives/travels/philippines-02.jpg)
 ![](/images/initiatives/travels/philippines-03.jpg)
 ![](/images/initiatives/travels/philippines-13.jpg)
 ![](/images/initiatives/travels/philippines-08.jpg)
-![](/images/initiatives/travels/philippines-04.jpg)
 ![](/images/initiatives/travels/philippines-05.jpg)
 ![](/images/initiatives/travels/philippines-06.jpg)
 ![](/images/initiatives/travels/philippines-07.jpg)
