@@ -5,8 +5,10 @@
   --color-ink-muted: #534d47;
   --color-accent: #536338;
   --color-accent-warm: #b87333;
+  --color-accent-warm-deep: #7a4518;
   --color-surface: #ffffff;
   --color-border: rgba(45, 42, 38, 0.12);
+  --color-rule: rgba(45, 42, 38, 0.1);
 
   --color-tile-about: #1f4d3a;
   --color-tile-about-on: #e7f3ea;
@@ -30,4 +32,14 @@
   --radius-card: 1.05rem;
   --shadow-card: 0 1px 0 rgba(45, 42, 38, 0.04);
   --shadow-lift: 0 12px 28px rgba(45, 42, 38, 0.08);
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --content-max: 1152px;
+  --measure: 68ch;
+  --body-size: 17px;
+  --body-leading: 1.6;
 }

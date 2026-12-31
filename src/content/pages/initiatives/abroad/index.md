@@ -35,7 +35,7 @@ SPAN 399 - Arab-Islamic Cultural Studies - Uarda Mohamed 🕌📖🌙✨
 
 SPAN 204 - Practical Review of Spanish - Nerea Muguerza 🇪🇸📝💬🔄
 
-SPAN 252 - Introduction to Hispanic Linguistics - Miguel Á ngel Galindo 🔤🔍📚🧠
+SPAN 252 - Introduction to Hispanic Linguistics - Miguel Ángel Galindo 🔤🔍📚🧠
 
 SPAN 303 - The Sounds of Spanish (Phonetics) - Nerea Muguerza 🔊🗣️🎵👂🏻
 

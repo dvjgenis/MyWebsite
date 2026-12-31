@@ -1,5 +1,47 @@
 ---
-import ContentPage from "../../../components/ContentPage.astro";
+import Base from "../../../layouts/Base.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import Quote from "../../../components/Quote.astro";
+import RelatedLinks from "../../../components/RelatedLinks.astro";
+import PageNav from "../../../components/PageNav.astro";
+import AwardsBoard from "../../../components/AwardsBoard.astro";
+import { getPageBySlug } from "../../../lib/pages";
+import { getSiblings, pageCrumbs } from "../../../data/navigation";
+import { relatedBySlug } from "../../../data/related";
+
+const pageSlug = "initiatives/awards";
+const result = await getPageBySlug(pageSlug);
+if (!result) return Astro.redirect("/404");
+const { page } = result;
+const crumb = pageCrumbs[pageSlug];
+const siblings = getSiblings(pageSlug);
+const { title, quote, quoteAuthor, heroImage, description } = page.data;
 ---
 
-<ContentPage slug="initiatives/awards" />
+<Base
+  title={title}
+  description={description}
+  section={crumb?.section}
+  parent={crumb ? { label: crumb.label, href: crumb.href } : undefined}
+  image={heroImage}
+>
+  <article class="page-article" data-kind="awards" data-slug={pageSlug}>
+    <PageHeader title={title} intro={description} image={heroImage} imageAlt="World map graphic from my recognitions page" />
+    <div class="page-shell">
+      {
+        quote && (
+          <div class="page-pullquote">
+            <Quote quote={quote} author={quoteAuthor} />
+          </div>
+        )
+      }
+      <AwardsBoard />
+      <RelatedLinks links={relatedBySlug[pageSlug]} />
+      <PageNav
+        parent={siblings.parent ?? (crumb ? { label: crumb.label, href: crumb.href } : undefined)}
+        prev={siblings.prev}
+        next={siblings.next}
+      />
+    </div>
+  </article>
+</Base>

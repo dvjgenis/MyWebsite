@@ -1,0 +1,27 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { id, name, image, imageAlt = "" } = Astro.props;
+---
+
+<details class="entry-card entry-card--person" id={id} data-anchor={id}>
+  <summary class="entry-person-summary">
+    {
+      image && (
+        <span class="entry-media">
+          <img src={image} alt={imageAlt} width="480" height="480" loading="lazy" decoding="async" />
+        </span>
+      )
+    }
+    <h3 id={`${id}-name`}>{name}</h3>
+    <span class="entry-person-more" aria-hidden="true"></span>
+  </summary>
+  <div class="entry-body">
+    <slot />
+  </div>
+</details>

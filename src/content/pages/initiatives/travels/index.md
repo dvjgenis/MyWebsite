@@ -10,9 +10,10 @@ images:
   - "/images/initiatives/abroad/51a6cc264bd0396584a83dbe6ac23121.png"
 ---
 
-Newest first. Each country has a month and year in the heading (or a year range for longer stays), a photo carousel on top, and four or five sentences on what the trip was.
+Newest first. Open a country to see photos and a short note from the trip.
 
 ## Qatar (November 2026)
+era: now
 
 ![](/images/initiatives/travels/qatar-mia-katara.jpg)
 
@@ -23,6 +24,7 @@ Newest first. Each country has a month and year in the heading (or a year range 
 Qatar became my 16th country when I visited my aunt and relatives there on the same Middle East trip. It was a good way to close out three weeks away with family before flying home to Chicago. I was in Doha in the same stretch of November 2026 when tankers were being hit in the Strait of Hormuz and a Qatari team was in Tehran talking about the waterway. Iran was still keeping the strait restricted, and Bahrain and Kuwait had come under fire again. Sitting with family there while that war was still going on made the visit feel less like a stopover and more like a privilege.
 
 ## United Arab Emirates (November 2026)
+era: now
 
 ![](/images/initiatives/travels/uae-sheikh-zayed-mosque.jpg)
 
@@ -41,6 +43,7 @@ Qatar became my 16th country when I visited my aunt and relatives there on the s
 I went to Abu Dhabi for [ISMIR 2026](https://ismir2026.ismir.net/) to present [HarmonyForge](/initiatives/speaking/) as first author, the first time the conference was held in the Arab world. I met researchers there who became future collaborators, and I got to see my uncle in Dubai. The conference ran in November 2026 while the war around the Gulf was still going on, after US and Iranian strikes in the Strait of Hormuz. An ADNOC tanker was attacked in the strait that same month, and ministers from the UAE, Qatar and neighboring states were on calls to ease tensions. Doing the first-author demo in Abu Dhabi under those conditions is the part of the trip I still think about.
 
 ## Costa Rica (March 2026)
+era: college
 
 ![](/images/initiatives/travels/costa-rica-06.jpg)
 
@@ -75,6 +78,7 @@ I went to Abu Dhabi for [ISMIR 2026](https://ismir2026.ismir.net/) to present [H
 Over spring break 2026, I went to Liberia with another [Filter of Hope](https://filterofhope.org/) team, and we installed 142 filters. We went house to house with students from Cru, Bridges, Destino and Design Movement, then spent evenings debriefing back at camp. Many families were already believers, so we focused on training local church members to serve their own neighbors. That work felt slower than handing someone a filter and leaving. It changed how I think about lasting service.
 
 ## Cuba (March 2025)
+era: college
 
 ![](/images/initiatives/travels/cuba-10.jpg)
 
@@ -101,6 +105,7 @@ Over spring break 2026, I went to Liberia with another [Filter of Hope](https://
 Over spring break 2025, I went house to house with [Filter of Hope](https://filterofhope.org/), Cru, Bridges and Destino, and our team installed 250 water filters. On the first day we visited the deaf community with sign language interpreters. Most days we split into small teams with a local guide, installed a filter, and asked if we could pray with the family. I'll never forget bringing the last filter to a woman who had been missed. Watching her receive it is still the image I carry from that week.
 
 ## Germany (April 2024)
+era: college
 
 ![](/images/initiatives/abroad/52d928f457c36c21184cfbdf6d3e7838.jpg)
 ![](/images/initiatives/travels/germany-11.jpg)
@@ -121,6 +126,7 @@ Over spring break 2025, I went house to house with [Filter of Hope](https://filt
 I got to Munich just in time for [Frühlingsfest](https://www.muenchen.de/en/events/fruehlingsfest-munich-spring-festival), then visited Dresden with Ate Rachel and made my way up to Hamburg. The festival was beer tents and brass bands after a long train ride up from Granada. In Dresden we walked the restored center and caught up like no time had passed. In Hamburg I saw the port and the Brahms museum, and I even found a restaurant called Dulf's Burgers. Seeing my own name on a German storefront still makes me laugh.
 
 ## Switzerland (April 2024)
+era: college
 
 ![](/images/initiatives/travels/switzerland-11.jpg)
 
@@ -151,6 +157,7 @@ I got to Munich just in time for [Frühlingsfest](https://www.muenchen.de/en/eve
 Near the end of my semester abroad, I stopped in Lausanne and Geneva to catch up with my friend Nikhil. We sat by Lake Geneva with the Alps across the water, which felt quiet after southern Spain. The walk from the shore into the old town was most of the day. Then I took an overnight bus straight on to Germany. It was a short stop, but it is the one I picture when I think of Switzerland.
 
 ## Poland (March 2024)
+era: college
 
 ![](/images/initiatives/abroad/c363d936ac7d546e2148b7e4eb269894.jpg)
 
@@ -189,6 +196,7 @@ Near the end of my semester abroad, I stopped in Lausanne and Geneva to catch up
 I took an overnight trip to Kraków, with day trips to the mountains in Zakopane and to Auschwitz-Birkenau. I went to pay respects, and the barracks at Birkenau are still the quietest place I have stood. A photograph I took there later became a [finalist](/initiatives/awards/) in the Illinois Global Institute Photo Contest. Zakopane was snow and mountains the next day, which made the contrast even sharper. I have not looked at that photo casually since.
 
 ## Austria (March 2024)
+era: college
 
 ![](/images/initiatives/abroad/8339764e11f2297da27c9c5000edecc4.jpg)
 
@@ -221,6 +229,7 @@ I took an overnight trip to Kraków, with day trips to the mountains in Zakopane
 When my trip to El Caminito del Rey fell through, I booked a last-minute flight to Vienna instead. I spent it on Mozart, with concerts at Schönbrunn Palace and the [Musikverein](https://www.musikverein.at/). No recording has matched the Musikverein for me since. Afterward I walked the cold formal streets and let the program replay in my head. It is still the concert I measure other halls against.
 
 ## Morocco (March 2024)
+era: college
 
 ![](/images/initiatives/abroad/e97a6f8c6684c79efcc9af62dd227aa9.jpg)
 ![](/images/initiatives/travels/morocco-05.jpg)
@@ -253,6 +262,7 @@ When my trip to El Caminito del Rey fell through, I booked a last-minute flight 
 Right after my February break, I took a night bus and a ferry across the strait with my friends Val and Hailey. We wandered Chefchaouen, Fes and Asilah, then rode camels into the Sahara at sunset. We spent a night at a desert camp watching Berber dancing and drinking mint tea. The desert night sky felt close enough to touch. I came back to Granada with sand in my shoes and that camel ride as the image I still use for Morocco.
 
 ## United Kingdom (February 2024)
+era: college
 
 ![](/images/initiatives/travels/uk-09.jpg)
 ![](/images/initiatives/abroad/19521b45271ebba83e6b463cd664638e.jpg)
@@ -273,6 +283,7 @@ Right after my February break, I took a night bus and a ferry across the strait 
 In London I stayed with my Tita Shelly and celebrated my cousin Basti's birthday with them. We rode the Tube between neighborhoods I had only seen in documentaries. Between family time I saw Buckingham Palace, Tower Bridge and the British Museum. The week was more kitchen-table than tourist, which is how I wanted it. Then I flew back to Spain for the rest of the semester.
 
 ## Gibraltar (March 2024)
+era: college
 
 ![](/images/initiatives/travels/gibraltar-01.jpg)
 ![](/images/initiatives/abroad/2af1e2b966a093b9d9dc563ec6dc9d98.jpg)
@@ -280,6 +291,7 @@ In London I stayed with my Tita Shelly and celebrated my cousin Basti's birthday
 I took a day trip to Gibraltar on March 23 and stayed into the first hours of my 20th birthday, getting back after midnight on the 24th. We went for the rock, the cable car, and the monkeys, which were exactly as bold as everyone says. Our Italian guide, Diletta, announced my birthday to the whole bus on the ride home. Technically the first hours of turning 20 happened on that return trip. It is still the strangest place I have spent a birthday.
 
 ## Sweden (February 2024)
+era: college
 
 ![](/images/initiatives/travels/sweden-16.jpg)
 
@@ -318,6 +330,7 @@ I took a day trip to Gibraltar on March 23 and stayed into the first hours of my
 I spent three days in Stockholm hostels catching up with old college friends and meeting new ones. We walked the waterfront, ducked into cafés for fika, and picked up conversations where they had left off in Illinois. That first night stuck with me enough that I later turned it into a short film called *Stockholm Reunion* for a class. The city was cold and easy to walk. I still think of those three days as a pause in the middle of the Granada semester.
 
 ## France (February 2024)
+era: college
 
 ![](/images/initiatives/travels/france-09.jpg)
 
@@ -346,6 +359,7 @@ I spent three days in Stockholm hostels catching up with old college friends and
 I flew into Paris during my February break and had dinner with Sra. Barbas, my old high school Spanish teacher, in Old Paris. She had moved from Sevilla to be near her daughter, and catching up in French and Spanish felt like a small reunion. I saw Versailles, Sacré-Cœur and the Grand Mosque. I also had a scare when I left my passport at a Pull & Bear. It was waiting for me at the register the next morning.
 
 ## Spain (January-May 2024)
+era: college
 
 ![](/images/initiatives/abroad/37ac600e46249d6eb8cd52040eb5ff14.jpg)
 ![](/images/initiatives/travels/spain-01.jpg)
@@ -365,6 +379,7 @@ I flew into Paris during my February break and had dinner with Sra. Barbas, my o
 I spent the spring of 2024 studying in Granada and living with my host mom María José, whose chicken dish tasted a lot like adobo. I taught English every week at Colegio Ave María and spent my nights at language exchanges, karaoke and dance classes. At one point I was translating a video call between my mom and María in English, Bisaya and Spanish. I sang in the Alhambra, hiked the Sierra Nevada, and still mean Granada when I say I have a second home. The longer record is on the [study abroad page](/initiatives/abroad/).
 
 ## Canada (June 2013)
+era: college
 
 ![](/images/initiatives/travels/canada-01.jpg)
 ![](/images/initiatives/travels/canada-02.jpg)
@@ -373,6 +388,7 @@ I spent the spring of 2024 studying in Granada and living with my host mom Marí
 In June 2013 I spent a week with distant family on both sides of the Ontario border, then one day at Niagara Falls. It was my first trip out of the US after we had just arrived. The mist soaked everyone on the viewing deck. The reunions were what filled the calendar. I was nine, and Canada still sits in my head as that first look at a border.
 
 ## United States (2013-present)
+era: college
 
 ![](/images/initiatives/travels/us-01.jpg)
 ![](/images/initiatives/travels/us-03.jpg)
@@ -395,6 +411,7 @@ In June 2013 I spent a week with distant family on both sides of the Ontario bor
 I landed at O'Hare at nine years old, and seeing so many different kinds of people at once made me curious about everyone around me. I grew up in Des Plaines, organized community projects through high school, and graduated from UIUC in 2026 with degrees in Information Sciences and Data Science. Illinois is where school, faith, and the work that became HarmonyForge grew. Now I live in Des Plaines and work in Chicago as a Forward Deployed Engineer at Capgemini Invent. It is still the round trip every other country on this page begins from.
 
 ## Philippines (2004-2013)
+era: college
 
 ![](/images/about/background/0c53e2d6a76de026e71c072c1c3a5c44.jpg)
 ![](/images/initiatives/travels/philippines-01.jpg)

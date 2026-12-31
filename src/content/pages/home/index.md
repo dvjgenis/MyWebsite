@@ -25,7 +25,7 @@ Stewardship defines my work across research, industry, and community. By anchori
 
 I thrive where data meets the person—transforming information into narrative.
 
-Learn about me , my initiatives , or my resume !
+Learn about me or my initiatives!
 
 ## Featured
 

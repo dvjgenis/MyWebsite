@@ -1,7 +1,7 @@
 ---
-title: "Awards & Certifications"
+title: "Recognitions & Certifications"
 slug: "initiatives/awards"
-description: "Recognitions, scholarships, awards, and certifications across campus and community."
+description: "Recognitions, scholarships, and certifications across campus, community, and work."
 quote: "Dulf is a great representative as to what a Bailey Undergraduate Scholar does. He has participated in many volunteer organizations as a high school student and a U of I student and continues to be a strong campus leader."
 quoteAuthor: "Jennifer Romine, University YMCA Office Manager & Bailey Scholarship Program Administrator"
 heroImage: "/images/initiatives/awards/177855ba3f8fb66c7202adfe39dc343f.jpg"
@@ -25,6 +25,12 @@ youtube:
   - "WNo_fV5qTDQ"
   - "-KtYfDIusH4"
 ---
+
+## Claude Certified Developer & Associate – Foundations
+
+![](/images/initiatives/awards/anthropic-claude.png)
+
+In December 2026, I earned two of Anthropic's first Claude certifications: Claude Certified Developer – Foundations and Claude Certified Associate – Foundations. The Developer credential covers building and shipping production applications and agents on Claude, using the Claude API, Claude Code, custom tools and MCP servers, along with evals, debugging and context engineering. The Associate credential focuses on the client-facing side of the work, such as choosing the right Claude products and models, evaluating and refining output, and putting Claude to work in everyday business workflows. Together they match how I work as a Forward Deployed Engineer at Capgemini Invent, where I build AI solutions and then help client teams adopt them. Both certifications also stress using AI responsibly, which has been central to my work since my research at Illinois.
 
 ## Exploratory Excellence Award
 
@@ -52,11 +58,13 @@ This scholarship, issued by the University of Illinois Study Abroad, office is d
 
 ## The Clara Abbott Foundation Scholarship
 
+![](/images/initiatives/awards/clara-abbott-foundation.png)
+
 This initiative provides support to approximately 2,000 students each year, offering scholarships based on financial need to the children of Abbott employees. Their dedication to education encompasses a wide range of educational institutions, from universities to trade schools. The commendable mission of this foundation is to alleviate the financial burden of college expenses for Abbott families.
 
 ## Leadership Certification
 
-![](/images/initiatives/leadership/d72289085c372b6c045cc67441d09f6e.jpg)
+![](/images/initiatives/awards/illinois-leadership-center.jpg)
 
 Through the [Illinois Leadership Center](https://leadership.illinois.edu/) Certificate Program at the University of Illinois Urbana-Champaign, I completed a structured path in self-management, interpersonal skills, and organizational leadership—from Donaldson Leadership Retreat and LeaderShape to I-Programs, coursework, and coaching.
 

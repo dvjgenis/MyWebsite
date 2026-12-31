@@ -93,14 +93,12 @@ Each site page is a **self-contained folder**: Markdown copy, frontmatter, and i
 │   │   ├── home/
 │   │   ├── about/{background,education,hobbies,resources}/
 │   │   ├── initiatives/{work,projects,speaking,abroad,awards,leadership,travels}/
-│   │   ├── contact/
-│   │   └── timeline/
+│   │   └── contact/
 │   ├── pages/                   # Astro routes — one folder per page (mirrors the site map)
 │   │   ├── index.astro          # Home
 │   │   ├── about/               # About hub + subpages
 │   │   ├── initiatives/         # Initiatives hub + subpages
 │   │   ├── contact/
-│   │   ├── timeline/
 │   │   └── 404.astro
 │   ├── components/              # Shared UI (ContentPage renders Markdown pages)
 │   ├── data/                    # Navigation, tiles, crumbs, redirects
@@ -116,7 +114,7 @@ Each site page is a **self-contained folder**: Markdown copy, frontmatter, and i
 └── .github/workflows/           # CI build check (Vercel handles production)
 ```
 
-`src/content/pages/` and `src/pages/` use the **same folders** as the live site (Home, About, Initiatives, Contact, Timeline). Markdown copy lives in content; the matching Astro file is the route.
+`src/content/pages/` and `src/pages/` use the **same folders** as the live site (Home, About, Initiatives, Contact). Markdown copy lives in content; the matching Astro file is the route.
 
 ### Adding or editing a page
 
@@ -135,7 +133,6 @@ Each site page is a **self-contained folder**: Markdown copy, frontmatter, and i
 | `/initiatives/` | Initiatives hub — Work, Projects, Speaking, Abroad, Awards, Travels |
 | `/initiatives/leadership/` | Leadership Certification (under Awards) |
 | `/contact/` | Contact |
-| `/timeline/` | Life timeline (linked from Contact) |
 
 ---
 

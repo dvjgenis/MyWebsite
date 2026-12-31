@@ -1,0 +1,317 @@
+---
+import { awardSections, awardsForSection } from "../data/awards";
+
+const sections = awardSections.map((section) => ({
+  ...section,
+  items: awardsForSection(section.id),
+}));
+---
+
+<div class="awards-board" data-awards-board>
+  <div class="awards-filters" role="toolbar" aria-label="Filter recognitions">
+    <button type="button" class="awards-filter is-active" data-awards-filter="all" aria-pressed="true">
+      All
+    </button>
+    {
+      awardSections.map((section) => (
+        <button type="button" class="awards-filter" data-awards-filter={section.id} aria-pressed="false">
+          {section.filterLabel}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    sections.map((section) => (
+      <section class="awards-section" id={section.id} data-awards-section={section.id}>
+        <h2 class="awards-section-title">{section.title}</h2>
+        <div class="awards-grid">
+          {section.items.map((award) => (
+            <article class="award-card" data-award-card>
+              <div class="award-card-top">
+                {award.image && (
+                  <img
+                    class:list={["award-thumb", award.imageFit === "contain" && "award-thumb--contain"]}
+                    src={award.image}
+                    alt={award.imageAlt ?? ""}
+                    width="88"
+                    height="88"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div class="award-card-heading">
+                  <div class="award-card-title-row">
+                    <h3 class="award-card-title">{award.title}</h3>
+                    <span class="award-chip">{award.type}</span>
+                  </div>
+                  <p class="award-meta">
+                    {award.issuer} · {award.year}
+                  </p>
+                </div>
+              </div>
+              <p class="award-desc" data-award-desc>
+                {award.description}
+              </p>
+              <div class="award-card-actions">
+                <button type="button" class="award-more" data-award-more hidden aria-expanded="false">
+                  Read more
+                </button>
+                {award.link && (
+                  <a
+                    class="award-link"
+                    href={award.link}
+                    {...(award.link.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                  >
+                    {award.linkLabel ?? "Learn more"}
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  function setupAwardsBoard() {
+    const board = document.querySelector("[data-awards-board]");
+    if (!(board instanceof HTMLElement) || board.dataset.ready === "true") return;
+    board.dataset.ready = "true";
+
+    const filters = [...board.querySelectorAll("[data-awards-filter]")];
+    const sections = [...board.querySelectorAll("[data-awards-section]")];
+
+    const applyFilter = (value: string) => {
+      filters.forEach((button) => {
+        const active = button.getAttribute("data-awards-filter") === value;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      sections.forEach((section) => {
+        const show = value === "all" || section.getAttribute("data-awards-section") === value;
+        section.toggleAttribute("hidden", !show);
+      });
+      if (value !== "all") {
+        document.getElementById(value)?.scrollIntoView({ block: "start" });
+      }
+    };
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        applyFilter(button.getAttribute("data-awards-filter") || "all");
+      });
+    });
+
+    board.querySelectorAll("[data-award-card]").forEach((card) => {
+      const desc = card.querySelector("[data-award-desc]");
+      const more = card.querySelector("[data-award-more]");
+      if (!(desc instanceof HTMLElement) || !(more instanceof HTMLButtonElement)) return;
+
+      const needsToggle = desc.scrollHeight > desc.clientHeight + 2;
+      more.hidden = !needsToggle;
+
+      more.addEventListener("click", () => {
+        const expanded = card.classList.toggle("is-expanded");
+        more.setAttribute("aria-expanded", expanded ? "true" : "false");
+        more.textContent = expanded ? "Read less" : "Read more";
+      });
+    });
+  }
+
+  setupAwardsBoard();
+  document.addEventListener("astro:page-load", setupAwardsBoard);
+</script>
+
+<style>
+  .awards-board {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .awards-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .awards-filter {
+    appearance: none;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-ink-muted);
+    border-radius: 999px;
+    padding: 0.28rem 0.75rem;
+    font: inherit;
+    font-size: 0.82rem;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+
+  .awards-filter:hover,
+  .awards-filter:focus-visible {
+    color: var(--color-ink);
+    border-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  }
+
+  .awards-filter.is-active {
+    background: var(--color-paper-dark);
+    color: var(--color-ink);
+    border-color: transparent;
+  }
+
+  .awards-section {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .awards-section-title {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .awards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    align-items: stretch;
+  }
+
+  @media (min-width: 768px) {
+    .awards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .award-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-height: 100%;
+    padding: 1rem 1.05rem 1.05rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1.05rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .award-card-top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: start;
+  }
+
+  .award-card-top:not(:has(.award-thumb)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .award-thumb {
+    width: 4.4rem;
+    height: 4.4rem;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0.7rem;
+    background: var(--color-paper-dark);
+    border: 1px solid var(--color-border);
+  }
+
+  .award-thumb--contain {
+    object-fit: contain;
+    padding: 0.28rem;
+    background: #fff;
+  }
+
+  .award-card-heading {
+    min-width: 0;
+  }
+
+  .award-card-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.4rem 0.55rem;
+  }
+
+  .award-card-title {
+    margin: 0;
+    flex: 1 1 10rem;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .award-chip {
+    flex: 0 0 auto;
+    margin-top: 0.12rem;
+    padding: 0.12rem 0.48rem;
+    border-radius: 999px;
+    background: var(--color-paper-dark);
+    color: var(--color-ink-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .award-meta {
+    margin: 0.28rem 0 0;
+    color: var(--color-ink-muted);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .award-desc {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 0.94rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .award-card.is-expanded .award-desc {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+
+  .award-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 0.9rem;
+    margin-top: auto;
+  }
+
+  .award-more,
+  .award-link {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--color-accent);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+
+  .award-more:hover,
+  .award-link:hover,
+  .award-more:focus-visible,
+  .award-link:focus-visible {
+    text-decoration-color: var(--color-accent);
+  }
+</style>

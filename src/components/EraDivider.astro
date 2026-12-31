@@ -1,0 +1,19 @@
+---
+import {
+  ERA_COLLEGE_ID,
+  ERA_COLLEGE_LABEL,
+} from "../lib/era.js";
+
+interface Props {
+  label?: string;
+  id?: string;
+}
+
+const { label = ERA_COLLEGE_LABEL, id = ERA_COLLEGE_ID } = Astro.props;
+---
+
+<div class="era-divider" data-era-divider={id}>
+  <span class="era-divider-line" aria-hidden="true"></span>
+  <h2 class="era-divider-label" id={id}>{label}</h2>
+  <span class="era-divider-line" aria-hidden="true"></span>
+</div>

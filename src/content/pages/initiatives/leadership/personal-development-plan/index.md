@@ -1,7 +1,7 @@
 ---
 title: "Personal Development Plan"
 slug: "initiatives/leadership/personal-development-plan"
-description: "I personally define leadership as the ability to influence a group and collaborate towards a shared goal that nurtures personal growth and a sense of service among its members. While it's essential for a leader to unders"
+description: "I personally define leadership as the ability to influence a group and collaborate towards a shared goal that nurtures personal growth and a sense of service among its members."
 quote: "Dulf completed every assignment thoroughly and promptly, often going above and beyond expectations. I knew I could count on him when I needed a quick turnaround or a creative idea."
 quoteAuthor: "Michelle Checketts, PhD Student in Business Administration"
 heroImage: "/images/initiatives/leadership/personal-development-plan/c715a0c63319c7b0082fb28ce60efa01.jpg"

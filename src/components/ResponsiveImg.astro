@@ -1,0 +1,37 @@
+---
+import { responsiveImage } from "../lib/responsive-image.js";
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  priority?: boolean;
+  lazy?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  sizes = "(max-width: 767px) 100vw, (max-width: 1152px) 70vw, 800px",
+  priority = false,
+  lazy = true,
+  class: className,
+} = Astro.props;
+const photo = responsiveImage(src, sizes);
+---
+
+<picture>
+  {photo.avifSrcset && <source type="image/avif" srcset={photo.avifSrcset} sizes={photo.sizes} />}
+  {photo.srcset && <source type="image/webp" srcset={photo.srcset} sizes={photo.sizes} />}
+  <img
+    src={src}
+    alt={alt}
+    width={photo.width}
+    height={photo.height}
+    class={className}
+    fetchpriority={priority ? "high" : undefined}
+    loading={lazy ? "lazy" : "eager"}
+    decoding="async"
+  />
+</picture>

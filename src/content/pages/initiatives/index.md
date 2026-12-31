@@ -34,9 +34,9 @@ Demonstrating proficiency in public speaking and opportunities
 
 Putting a Spotlight on My Learning Venture in Granada, Spain
 
-## Awards & Certifications
+## Recognitions & Certifications
 
-Recognitions, awards, scholarships, and certifications earned along the way
+Recognitions, scholarships, and certifications earned along the way
 
 ## Travels
 

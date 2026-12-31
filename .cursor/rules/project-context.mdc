@@ -1,0 +1,12 @@
+---
+description: Read archive/CONTEXT.md before any MyWebsite work
+alwaysApply: true
+---
+
+# Project context
+
+At the start of work in this repo, read **`archive/CONTEXT.md`** (user may attach it as `@archive/CONTEXT.md`).
+
+Treat it as the single source for stack, content layout, scroll/navigation guardrails, and active work. Read the **Start here (next chat)** handoff first, then follow its conventions. Update that handoff plus the changelog when you leave durable decisions for the next chat.
+
+Do not rely on old chat transcripts when this file exists or was attached. Do not commit or push unless the user asks.

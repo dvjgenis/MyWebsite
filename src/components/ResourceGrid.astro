@@ -1,0 +1,11 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = "Resources" } = Astro.props;
+---
+
+<div class="resource-grid" data-resource-grid aria-label={label}>
+  <slot />
+</div>

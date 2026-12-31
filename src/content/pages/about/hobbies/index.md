@@ -25,6 +25,7 @@ youtube:
 ---
 
 ## Bridges International
+era: college
 
 youtube:VE11jn8rGDw
 
@@ -32,25 +33,26 @@ My faith is the lens through which I view the world. While I was raised with the
 
 This journey has been enriched by a vibrant community. I am especially grateful for the mentorship of Mike Li and the guidance of Ana and Joel Schrader, who embody God’s love through their dedicated work with Bridges International. My connection with Savannah has also been a blessing; though we initially met through leadership programs, it was our shared devotion to Christ and a mutual passion for theological thought leadership that truly deepened our bond. I am eternally thankful for these avenues that allow me to grow in faith and fellowship.
 
-## Savanah Pagan
+## Savannah Pagan
 
 ![](/images/about/hobbies/bc622cb9ba346ee81cc7fd545e9dc596.jpg)
 
-A graduate of the University of Illinois with a degree in Electrical Engineering, Savannah Moon Pagan is an innovator recognized for her expertise in supply chain optimization and product management. Her career highlights include improving avionics reliability at SpaceX and developing e-commerce and VR solutions for industry leaders like Surfline and Meta. Beyond her technical achievements, Savannah is deeply committed to humanitarian research, specifically focusing on disaster relief and resilience in Puerto Rico. She continues to bridge the gap between complex engineering and community-focused technology solutions.
+Savannah is an engineer who cares about using technology to help communities, especially people recovering from natural disasters. We met through leadership programs and grew close through our shared faith and our love of talking theology. Her mix of technical skill and compassion inspires how I want to use my own work.
 
 ## Ana and Joel Schrader
 
 ![](/images/about/hobbies/dde71d02252950da5bb45d9a9a2e7772.jpg)
 
-The Schrader family—Joel, Ana, and their daughters, Oli and Isa—have served with Cru for 31 years, dedicating the last 12 to Bridges International at the University of Illinois. Their mission is to reach the 14,500 international students on campus with the love of Christ, recognizing that these future global leaders represent over 115 different nations. By focusing on welcoming, winning, and building up these students in their faith, the Schraders aim to send them back to their home countries to make a lasting Kingdom impact. They feel more called than ever to this strategic work, knowing that one in every five students they meet is a potential messenger of the Gospel to the world.
+Ana and Joel are a ministry family who open their lives and home to international students far from home. They have a gift for making people from every corner of the world feel welcome. Their guidance and hospitality have shaped my faith in ways I'm still grateful for.
 
 ## Mike Li
 
 ![](/images/about/hobbies/0d86e593873baaba87fbe66aa0ffdb89.jpg)
 
-Mike Li is a staff member at Bridges International in Champaign County, where he focuses on serving and connecting with the international student community at the University of Illinois Urbana-Champaign. He is dedicated to building cross-cultural fellowships and fostering a welcoming environment for students from diverse global backgrounds. Outside of his ministry work, Mike enjoys maintaining an active lifestyle at the gym and exploring new culinary experiences with friends. Deeply committed to his spiritual journey, he integrates his faith into his daily life and professional mission of community building.
+Mike is a ministry worker who loves getting to know people from other cultures. He has mentored me in faith and in building community across differences. Outside of ministry you'll usually find him at the gym or trying a new restaurant with friends.
 
 ## String Chamber Group
+era: college
 
 youtube:8F5YqUVaOVY
 
@@ -58,25 +60,26 @@ youtube:8F5YqUVaOVY
 
 Music has been intrinsic to who I am since I first picked up the violin at seven years old. From those early days through my current role at the University of Illinois, I’ve always sought out the unique synergy of string ensembles. I’ve always loved the initiative of building something from scratch—starting with my middle school quintet, the "Bow-Ties," and continuing today with my current chamber group. Met through the Illini Strings orchestra, my chamber groupmates (Roshni, Arted, and Emily) and I gather weekly to dive into everything from Baroque classics to modern pop hits. The fellowship and musical growth we’ve fostered together have become a highlight of my academic life.
 
-## Roshni Matthew
+## Roshni Mathew
 
 ![](/images/about/hobbies/53b33d7dcb39f659129185d1f79d302c.jpg)
 
-Roshni Mathew is a computer engineering specialist at the University of Illinois Urbana-Champaign and a Business Analyst at McKinsey & Company in Chicago. A Clare Boothe Luce Research Scholar, she specializes in developing machine learning models for wearable medical devices focused on neural engineering and anxiety detection. Her diverse technical background includes a software engineering role at the Gies Disruption Lab, where she worked with blockchain technology, and a validation internship at Rivian. Roshni also serves as a Senior Corporate Director for the Engineering Council at Illinois, bridging the gap between advanced technology and strategic business consulting.
+Roshni is an engineer who applies machine learning to health care. She is also a talented musician, and we play together in our string chamber group. Making music with her has been one of my favorite parts of my time playing.
 
 ## Arted Gjata
 
 ![](/images/about/hobbies/758ca9a845972f9aba4e67ec880d553d.jpg)
 
-Arted Gjata is a James Scholar and honors researcher at the University of Illinois Urbana-Champaign in Integrative Biology Honors. As of 2026, he is actively engaged in advanced laboratory research and has been recognized as an Illinois State Scholar and a recurring Dean’s List awardee. His interdisciplinary background includes proficiency in AutoCAD, laboratory techniques, and bilingualism in English and Albanian. Arted’s academic excellence and commitment to the sciences are further demonstrated through his leadership in the American Chemical Society and his extensive volunteer work in community education.
+Arted is a thoughtful biologist who enjoys both lab research and helping others learn science. He plays in our string chamber group. His curiosity and steady presence make every rehearsal better.
 
 ## Emily Liu
 
 ![](/images/about/hobbies/f132a6ca9c3555a6cd12bac6ce539026.jpg)
 
-Emily Liu pursues a computer engineering degree at the University of Illinois Urbana-Champaign with extensive experience in software and electrical engineering. She recently served as an Electrical Engineering Intern at Oshkosh Defense, where she developed software applications to program hardware modules for the Next Generation Delivery Vehicle. Her professional background includes designing battery rack testers at Pierce Manufacturing and creating computer vision programs for R&D at Hollister Incorporated. With a strong foundation in Python, OpenCV, and data visualization, Emily has also contributed to medical research projects involving artificial pancreas development and patient data analysis.
+Emily is a curious engineer who builds both software and hardware. She has applied those skills to medical research that helps patients. She plays in our string chamber group, and I always enjoy making music with her.
 
 ## Musical and Cultural Ventures
+era: college
 
 youtube:MrZmXS6HQ0M
 
@@ -88,21 +91,22 @@ Music has been my primary language since I first sat at a piano at age three. Ov
 
 ![](/images/about/hobbies/06ae3c05795d4f21eac858feb51ec3a0.jpg)
 
-Ava Marginean is a graduate of the University of Illinois Urbana-Champaign, where she earned a degree in Political Science and Government while serving as an Undergraduate Research Assistant at the Gies College of Business. Her professional background is marked by diverse roles, including assisting with waste solutions at MEIKO GREEN and contributing as a Team Assistant at the National Student Leadership Conference. Beyond her academic and professional pursuits, Ava is an acclaimed author of several novels and a passionate soccer enthusiast who explores the sport's global impact through her podcasts.
+Ava is a writer and novelist with a love for soccer from around the world. We share an interest in songwriting. Writing songs with her helped bring me back to making music.
 
 ## Robert Baird
 
 ![](/images/about/hobbies/db2f33bec267fae7a3300cd44ce5f4f9.jpg)
 
-Robert, the retired Senior Associate Director at the University of Illinois Center for Innovation in Teaching & Learning, concluded an illustrious 19-year career dedicated to academic excellence and instructional technology. With a Ph.D. in English/Cinema Studies and leadership certifications from the IT Leaders Program, he was highly regarded for his expertise in E-Learning and organizational management. A prolific author and former Assistant Professor, his published research in film and cross-cultural cognition remains a testament to his significant intellectual contributions to the field.
+Robert is an educator and writer who has studied film and helped teachers bring technology into their classrooms. He has a way of making people feel heard and encouraged. I value his advice and the push he gave me to keep pursuing music.
 
 ## Walter Flatt
 
 ![](/images/about/hobbies/2e9d58e0df30bc91d0dbde678258a83c.jpg)
 
-Walter Flatt holds a degree in Finance & Business Administration from the University of Illinois Urbana-Champaign, where he developed expertise in accounting, finance, and business development. He applied his skills during an internship at the Bruce D Nesbitt African American Cultural Center, managing the radio station and organizing collaborative events. With a diverse professional background that includes roles as a Content Creator on YouTube and Site Director at Camp of Champions USA, Walter brings a wealth of experience in team leadership, project management, public speaking, and video production. He is poised to excel in future opportunities that leverage his comprehensive skill set.
+Walter is a creative who loves performing and making videos. He brings energy to every room he walks into. We've shared some great musical moments, including taking the mic together at the African American Cultural Center.
 
 ## The Illinois School of Information Sciences
+era: college
 
 youtube:YRcbwHh533A
 
@@ -114,21 +118,22 @@ I arrived at UIUC as an undeclared student searching for a way to merge my techn
 
 ![](/images/about/hobbies/56a52fc56571559c692aa6c2054c5d81.jpg)
 
-Dr. Madelyn Rose Sanfilippo is an Assistant Professor at the UIUC School of Information Sciences and the Principal Investigator of the Governance Lab on Sociotechnical Systems (GLOSS). Her interdisciplinary research explores how governance practices—including laws, regulations, and institutional policies—impact social justice, privacy, and inequality within technological systems. Using mixed methods like computational social science and institutional analysis, she examines critical issues such as misinformation and the governance of "smart" city technologies to support public interest and democratic participation. In 2025, she co-edited Governing Misinformation in Everyday Knowledge Commons, further establishing her expertise in how communities manage information challenges in a diverse public sphere.
+Dr. Sanfilippo is a researcher who studies how society governs technology and how those rules affect fairness and privacy. She is a generous teacher who takes students' ideas seriously. Her feedback on my ideas and writing shaped how I think about technology and public policy.
 
 ## Dr. Yun Huang
 
 ![](/images/about/hobbies/f54e83aa6cfdd8192e956c37a42de46b.jpg)
 
-Dr. Yun Huang is an Associate Professor at the UIUC School of Information Sciences and co-director of the Social Computing Systems (SALT) Lab. Her research focuses on human-computer interaction and social computing, specifically examining how context-driven approaches can improve crowdsourcing systems and human-AI collaboration. Named a 2025–2026 Linowes Fellow, she is currently developing AI systems designed to help professionals make responsible, informed decisions in high-stakes public sectors. Dr. Huang’s work is deeply human-centric, aiming to create more inclusive, ethical, and equitable technologies that empower diverse communities.
+Dr. Huang studies how people interact with technology and designs it around their needs. Her research on how people and AI work together has influenced my own projects. She taught me to keep people at the center of building AI.
 
 ## Dr. Jeff Ginger
 
 ![](/images/about/hobbies/7e257239e2bb7a0a6bcda4d4b89d55cb.jpg)
 
-Dr. Jeff Ginger is a Research Scientist and Adjunct Instructor at UIUC, where he specializes in community informatics, digital literacy, and the societal impact of "maker" culture. He is a key leader for Project WHIMC (What-If Hypothetical Implementations in Minecraft), an NSF-funded initiative that uses interactive simulation to foster STEM interest. Formerly the director of the Champaign-Urbana Community Fab Lab, Dr. Ginger's work remains dedicated to creating inclusive, design-centered technology education that empowers underserved communities.
+Dr. Ginger researches and teaches hands-on technology education that's open to everyone. He has spent years bringing digital skills to communities and young people. He taught me to approach technology and community engagement as a designer.
 
 ## Technology Entrepreneurship at Illinois
+era: college
 
 ![](/images/about/hobbies/7447952edcf490f0f7fc83ba6d43e01b.jpg)
 
@@ -138,21 +143,22 @@ Since the establishment of the Community Development Department at Maine West Hi
 
 ![](/images/about/hobbies/33f583fceba081de4bad5478a0a8352a.jpg)
 
-William Lawson is a Co-Founder and CEO of Resolv, a startup specializing in the recovery of stolen crypto assets. Leveraging a passion for cybersecurity and blockchain technology, he recently completed his Master's in Library & Information Science at the University of Illinois Urbana-Champaign. A dynamic entrepreneur, William showcased his leadership skills as an Outreach Fellow at iVenture Accelerator and recently won prizes at the ETHChicago Conference, where he pitched Resolv to Tesla co-founder Martin Eberhard. Certified with CompTIA Security+, he continues to be a notable presence in the tech entrepreneurship space.
+William is an entrepreneur who works in cybersecurity and helps people recover stolen digital assets. He brings sharp thinking and a builder's mindset to every conversation. He's one of the peers I traded ideas with while exploring entrepreneurship at Illinois.
 
 ## Dr. Keilin Jahnke
 
 ![](/images/about/hobbies/971e66215681edab1369235596eb28a3.jpg)
 
-Keilin Jahnke is a Teaching Assistant Professor in Innovation, Leadership, and Engineering Entrepreneurship at the University of Illinois at Urbana-Champaign. With a Ph.D. in Agricultural and Biological Engineering, she specializes in international engineering projects and their impact on rural communities. Keilin teaches courses on international engineering, innovation, creativity, and design thinking, guiding students to develop effective problem-solving strategies. Beyond academia, she co-founded Akelos, served as a Marketing Coordinator at Sun Buckets, and actively mentors students. Her impactful teaching has inspired students like Keval Morabia to embrace entrepreneurship and acquire valuable career skills.
+Dr. Jahnke is a teacher and entrepreneur who helps students turn rough ideas into real ventures. She cares about building confidence in young innovators. She mentored me through student entrepreneurship programs at Illinois.
 
 ## Pierre James (PJ)
 
 ![](/images/about/hobbies/7ca692ae54f3a194df85af1b086e83a9.jpg)
 
-Pierre James (PJ) Beigh is a Chicago-based Human-Centered Designer currently serving as the Head of Product Design for Hale, a venture-backed startup utilizing AI to personalize men’s self-care. A graduate of the University of Illinois Urbana-Champaign, he also serves as the Operations Lead for the Honors Fund, where he recruits student and faculty-led software startups for a $25M sub-fund. As the Founder of jam.town, PJ leverages design thinking to produce charitable concerts, blending his expertise in experiential marketing with social impact. A member of the Density Collective, he remains a prominent figure in the Illinois entrepreneurship ecosystem, focusing on empathy-driven innovation and ethical business frameworks.
+PJ is a designer who also puts on live music events that support community causes. He blends creativity and business in a way I admire. He's one of my peers from the Illinois entrepreneurship community, and I always enjoy swapping ideas with him.
 
 ## Volunteerism and Community Development
+era: college
 
 ![](/images/about/hobbies/2db2f251a1e653a4ef3b4ab377a79f86.jpg)
 
@@ -162,21 +168,22 @@ Volunteerism has been the cornerstone of my academic and professional growth, be
 
 ![](/images/about/hobbies/6571c5e9ed1ad0345a240fc9539849ba.jpg)
 
-Abigail Keasler is a graduate of the University of Illinois Urbana-Champaign, where she earned her Bachelor’s degree in Speech & Hearing Science with a minor in Disability Studies in 2024. During her undergraduate career, she conducted research at the Intellectual Disabilities Communication Lab and held impactful roles as an inclusion assistant and intern at The Autism Program. Now pursuing her Master's degree, Abigail remains dedicated to supporting individuals on the autism spectrum through her clinical and research expertise. Her extensive service, recognized by the Fred S. Bailey and Ronald and Denise Prince scholarships, continues to define her commitment to the speech and hearing field.
+Abigail works in speech and hearing and cares deeply about supporting people with disabilities. She brings patience and warmth to everyone she works with. Her insight into volunteer management has helped me a lot.
 
 ## Sonja Gurbani
 
 ![](/images/about/hobbies/b6e92d987a943b76e1529d07dcab0355.jpg)
 
-Sonja Gurbani is a medical student at the Saint Louis University School of Medicine, currently entering her second year as of 2026. A graduate of the University of Illinois Urbana-Champaign with a dual degree in bioengineering and chemistry, she previously served as a Rehabilitation Technician at the Shirley Ryan AbilityLab. Her extensive background includes proteomics research, serving as a General Chemistry TA, and leadership roles within the Phi Delta Epsilon Medical Fraternity. Sonja remains dedicated to bridging the gap between medicine and technology to improve patient care and health outcomes.
+Sonja works in medicine and is interested in how technology can improve patient care. She is thoughtful about health and how communities connect with each other. She has mentored me through many conversations about community health.
 
 ## Yonglin Zheng
 
 ![](/images/about/hobbies/cf4421b324f9e2430e043c8f4af6a962.jpg)
 
-Yonglin Zheng is a Full-Time Analyst at J.P. Morgan, leveraging her expertise in financial analysis and client account management. A graduate of the University of Illinois Urbana-Champaign with a degree in Finance, she previously excelled as a Client Account Management Intern for the firm's Asset Management division, where she developed an intricate Excel tracker system. Fluent in Mandarin and highly proficient in financial modeling tools, Yonglin brings a robust skill set developed through leadership roles, including serving as Treasurer for Alpha Delta Pi and as an academic tutor for the Office of Minority Student Affairs.
+Yonglin is a finance professional with a careful, organized mind. She cares about serving others alongside her career. She has shared her perspective on public service and volunteering with me.
 
 ## Leadership
+era: college
 
 ![](/images/about/hobbies/1453b5af7bb3cefa24f8067714601e99.jpg)
 
@@ -186,21 +193,22 @@ I am deeply grateful to the Illinois Leadership Center for refining my leadershi
 
 ![](/images/about/hobbies/c2ab2148b3291d93df641cdb122f2b4f.jpg)
 
-Cameron Fuller is an engineer at Haken Audio, where he contributes to the development of expressive electronic musical instruments. In 2024, he graduated from the University of Illinois Urbana-Champaign with dual Bachelor’s degrees in Electrical Engineering and Double Bass Performance. During his academic career, he was a member of the research-focused student group WaggleNet and transitioned from a summer internship to a professional engineering role at Haken Audio. His background uniquely blends technical engineering expertise with a deep proficiency in music performance.
+Cameron is an engineer and double bassist whose work lives where music and technology meet. He builds and improves instruments that let musicians express themselves in new ways. I met him through leadership programs at Illinois and always appreciate his perspective.
 
 ## Eliana Eng
 
 ![](/images/about/hobbies/49ef46a89b4322e47b0bceed2ec822c0.jpg)
 
-Eliana Eng is a graduate of the University of Illinois Urbana-Champaign, where she earned a Bachelor of Science in Integrative Biology Honors in 2025. During her undergraduate career, she was actively involved in the Data Science DISCOVERY program and the Pre-Genetic Counseling Club, where she built a strong foundation in biological research and analytical techniques. A recipient of the Robert H. Davis Excellence Award, Eliana has demonstrated academic distinction and a commitment to conservation and ecology. She is now positioned to leverage her interdisciplinary background and leadership experience to make significant contributions to the fields of biology and genetic sciences.
+Eliana is a biologist drawn to genetics and the conservation of nature. She brings curiosity and kindness to everything she does. She's one of my peers from the Illinois leadership community, and I value her friendship.
 
 ## Jada Allen
 
 ![](/images/about/hobbies/509109f4cbd2782a92c48a35d5576b6b.jpg)
 
-Jada Allen is a graduate of the University of Illinois Urbana-Champaign, where she earned her Bachelor’s degree in Clinical Psychology in 2024. As of 2026, she works as a Student Employment and Human Resources Assistant at the Illinois Institute of Technology while continuing her service as a Unit Supply Specialist in the U.S. Army Reserve. During her time at Illinois, she was a prominent student leader, serving as the On-site Coordinator for the LeaderShape Institute and an admissions tour guide (I-Star). Her diverse professional background also includes a 2024 internship with the Congressional Black Caucus Foundation, reflecting her ongoing commitment to leadership and public service.
+Jada is interested in psychology and has spent years leading and supporting student programs. She serves others with a strong sense of duty. I know her from leadership programs at Illinois and value her take on social impact.
 
 ## Division of General Studies
+era: college
 
 ![](/images/about/hobbies/396026fe16f6c511d9ec0bb1f11e86dc.jpg)
 
@@ -210,21 +218,22 @@ Entering the University of Illinois Urbana-Champaign as an exploratory student a
 
 ![](/images/about/hobbies/8786004fe4df5cec9a8fd8642471e250.jpg)
 
-Nashea Williams is an EEP Academic Advisor for the Division of Exploratory Studies at the University of Illinois Urbana-Champaign, where she provides high-touch guidance to first-generation and underrepresented students. Holding a Master’s in Agricultural Education from Illinois and a Bachelor’s in Plant and Soil Sciences from North Carolina State University, she specializes in helping students discover majors that align with their personal passions. Beyond her professional work in academic retention and career readiness, Nashea is a traveler and enthusiast of outdoor activities, podcasts, and creative hobbies. Her holistic approach to student success is rooted in her diverse interests and her experience as a former instructor and researcher.
+Nashea is an educator who patiently helps students figure out what they want to study and why. She especially cares about first-generation students finding their footing. She advised me at the start of college, before I picked a major.
 
 ## Dustin Shattuck
 
 ![](/images/about/hobbies/0643ab23db8e47d7f20e895fe601fddc.jpg)
 
-Dustin Shattuck is an Academic Advisor in the Division of General Studies at the University of Illinois Urbana-Champaign, where he also serves as an instructor for "Exploring General Studies" as of 2026. Holding an MFA and an MA from McNeese State University, he leverages his background in creative writing and rhetoric to empower students to take charge of their educational journeys. His professional experience includes a tenure as an instructor at Texas Tech University and various teaching honors, including being ranked as an "Outstanding" teacher at Illinois. Outside of advising, Dustin is an avid birding enthusiast and short story writer who enjoys hiking, gardening, and exploring old films.
+Dustin is a writer and teacher who pushes students to own their education. He enjoys birding and writing short stories in his free time. He guided me through my search for a major with real thoughtfulness.
 
 ## Calen Gutwein
 
 ![](/images/about/hobbies/b9e8bc62697e50a1e0a0beb579d096c6.jpg)
 
-Calen Gutwein is a Senior Academic Advisor & Coordinator for the Division of Exploratory Studies at the University of Illinois Urbana-Champaign, where she also serves as a staff advisor for the Rural Area Student Initiative. Holding a Master’s in Teaching ESL and a Bachelor’s in Human Development and Family Studies, she leverages over seven years of experience to help undergraduate students find meaning and purpose in their academic journeys. Beyond her professional role, Calen is a dedicated volunteer, supporting ESL programs in prisons and advocating for student-centered, strength-based advising. Her personal interests range from nature walks and musicals to the art of storytelling and exploring local food cultures.
+Calen is an educator who helps students find purpose by building on their strengths. She also volunteers to teach English to people who might otherwise go without it. She supported my transition into college and helped me think through my academic and career choices.
 
 ## Illinois Scholars Program
+era: college
 
 ![](/images/about/hobbies/c574dfaa3901ba421f00f428b6cb2e94.jpg)
 
@@ -234,16 +243,16 @@ The Illinois Scholars Program provided my first true introduction to life at the
 
 ![](/images/about/hobbies/37eae070a132199bfcb52f9ee3ea039f.jpg)
 
-Theresa Dobbs is a Senior Instructor in the Department of Mathematics at the University of Illinois Urbana-Champaign, where she has been consistently ranked as an "excellent" teacher by her students as of 2025. A former high school teacher and Noyce Scholar, she focuses on rehumanizing mathematics and researching the experiences of immigrant students in STEM education. In addition to her instructional role, Theresa serves as the President of the Non-Tenure Faculty Coalition (Local #6546), advocating for equitable labor practices and faculty rights. Her distinguished career is marked by numerous honors, including the 2024 Department of Mathematics Distinguished Teaching Award for Non-Tenure Faculty and the Edyth May Sliffe Award.
+Theresa is a math teacher who works to make her subject welcoming, especially for immigrant students. She believes math should feel human and accessible. She was my first college professor and challenged me to think hard about my goals.
 
 ## Cecilia Vaughn-Guy
 
 ![](/images/shared/3de78c8adf7042162828492117a9a23d.jpg)
 
-Cecilia Vaughn-Guy, Ph.D., is an outcome-focused leader and organizational strategist who currently serves as the Director of Development for Getting My Cheese Back on My Cracker. Having recently completed her Ph.D. in Education Policy, Organization & Leadership at the University of Illinois, she specializes in human resource development and the amplification of frontline healthcare worker voices. Her extensive background as a Women's Congressional Policy Institute Fellow and an occupational therapist informs her data-driven approach to fostering equitable workplace cultures. A dedicated mentor, Cecilia continues to bridge the gaps between dreams and reality for individuals and organizations through culturally responsive evaluation and innovative problem-solving.
+Dr. Vaughn-Guy is an occupational therapist and researcher who advocates for healthcare workers and healthier workplaces. She brings both data and heart to the way she leads. She mentored me and pushed me toward leadership opportunities.
 
 ## Asia-Patrice Zanders
 
 ![](/images/about/hobbies/01525a3e6f68a7c44e6f699e1a3f24ab.jpg)
 
-Asia-Patrice Zanders is an alumna of the University of Illinois Urbana-Champaign, where she earned her Bachelor’s degree in Architectural Design and was a recipient of the Willard Broom Leadership Scholarship. A multifaceted leader, she previously served as the President and Event Director for The KatWalk modeling agency and as a Resident Advisor for the Illinois Scholar Program. Currently, she is an Architectural Intern and Creative Designer, utilizing her expertise in Adobe software and design thinking to contribute to the field. Asia-Patrice remains committed to mentorship and community leadership, drawing on her diverse background in fundraising and cross-cultural communication.
+Asia-Patrice is a designer trained in architecture who speaks honestly and loves mentoring. She has a gift for helping students see themselves clearly. Her "Real Talk" sessions helped me think critically about my ambitions when I first got to Illinois.

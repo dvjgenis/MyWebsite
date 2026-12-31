@@ -24,6 +24,7 @@ youtube:
 ---
 
 ## Associate Consultant, Forward Deployed Engineer | Capgemini Invent | Full-time
+era: now
 
 
 ![](/images/initiatives/work/1d95c9d1c33845c1d63f5b17fc177376.jpg)
@@ -34,7 +35,7 @@ Chicago, IL | November 2026 - Present | Full-time
 
 ### Overview
 
-In October 2026, I accepted an offer to join [Capgemini Invent](https://www.capgemini.com/us-en/) as an Associate Consultant on the Forward Deployed Engineer (FDE) track. Invent FDEs combine strategy and design with production software engineering, embedded with client teams to turn ambiguous business problems into working AI, data, and agentic solutions. I will enter the two-year FDE Apprenticeship, building toward end-to-end ownership of discovery, build, deployment, and handoff in live enterprise environments.
+In October 2026, I accepted an offer to join [Capgemini Invent](https://www.capgemini.com/us-en/) as an Associate Consultant on the Forward Deployed Engineer (FDE) track. I started on November 30, 2026. Invent FDEs combine strategy and design with production software engineering, embedded with client teams to turn ambiguous business problems into working AI, data, and agentic solutions. I am in the two-year FDE Apprenticeship, building toward end-to-end ownership of discovery, build, deployment, and handoff in live enterprise environments.
 
 ### Key Responsibilities & Achievements
 
@@ -63,6 +64,7 @@ In October 2026, I accepted an offer to join [Capgemini Invent](https://www.capg
 This role sits at the intersection of everything I have been building: production data systems, human-centered design, and translating between leaders and engineers. Ameren and Illinois taught me to ship under real constraints; Invent is the next step, embedding that craft inside client organizations and growing into full lifecycle ownership through the apprenticeship.
 
 ## Data Innovation Intern | Student Success, Inclusion & Belonging - University of Illinois at Urbana-Champaign | Part-time
+era: college
 
 Urbana-Champaign Area | August 2025 - May 2026 | Hybrid
 
@@ -95,6 +97,7 @@ I architect data-driven systems to improve institutional engagement and student 
 My work transforms static records into a proactive support system, helping the university move from reactive reporting to a predictive stance. By automating complex analysis, I provide the evidence-based foundation required to foster student success and strategic resource allocation.
 
 ## Undergraduate Student Engagement & Interviewer Intern | Center for Innovation in Teaching & Learning - University of Illinois at Urbana-Champaign | Part-time
+era: college
 
 
 youtube:WfdkTnofLsQ
@@ -130,6 +133,7 @@ I support efforts to amplify student voices through digital storytelling and foc
 By engaging with students across disciplines, I ensure their perspectives are integrated into instructional design at the university. My work helps bridge the gap between educational research and the real-world student experience.
 
 ## Ambassador | GLOBE and International Education - University of Illinois at Urbana-Champaign | Part-time
+era: college
 
 
 ![](/images/initiatives/work/a60a80218377a75bcf7c53877f491369.jpg)
@@ -181,6 +185,7 @@ Here are some videos I created to showcase GLOBE participation and testimonials,
 [internationaled.illinois.edu/about/meet-staff](https://internationaled.illinois.edu/about/meet-staff)
 
 ## Project Manager/Operations Intern/Data Scientist | Ameren Innovation Center at University of Illinois at Urbana-Champaign Research Park | Full-time
+era: college
 
 
 ![](/images/initiatives/work/29bf5c61cdaf9022be3237c73bde2c09.jpg)
@@ -222,6 +227,7 @@ My two-year tenure at the Ameren Innovation Center represents a transformative p
 [Laura Weisskopf Bleill on LinkedIn: iSchool BSIS+DS student Dulf Genis: Bridging cultures and tech](https://www.linkedin.com/posts/lauraweisskopfbleill_ischool-bsisds-student-dulf-genis-bridging-activity-7259002892924116992-wNUc)
 
 ## Research Assistant | Gies College of Business - University of Illinois at Urbana-Champaign | Part-time
+era: college
 
 ![](/images/initiatives/work/00d1f3fd99382f36775f1db2820e420d.jpg)
 
@@ -260,6 +266,7 @@ Dedicated to advancing social sciences research, I actively contribute to studie
 Our research delves into the nuanced impact of bias and physiological reactions within group dynamics. This work aligns with the college’s commitment to diversity and inclusion, allowing me to make meaningful strides in essential areas of study.
 
 ## Barbara Seaquist Williams Fellow | University of Illinois Urbana-Champaign | Part-time
+era: college
 
 ![](/images/initiatives/work/7b82d95d9d3e721021c50018c406b9ea.jpg)
 
@@ -294,6 +301,7 @@ In this prestigious internship, I honored the legacy of Barbara Seaquist William
 This fellowship deepened my commitment to community engagement on campus and beyond. I am grateful for the opportunity to further the legacy of Barbara Seaquist Williams through active volunteerism and leadership.
 
 ## Student Consultant on Advancing Digital Equity | Digital Promise | Seasonal
+era: college
 
 youtube:SLbkpUjyQt0
 
@@ -332,6 +340,7 @@ As a Student Consultant on Advancing Digital Equity, I played a pivotal role in 
 Being part of this initiative allowed me to contribute to the national conversation on digital equity. Collaborating with industry leaders, I made a meaningful impact in advocating for the technological needs of students nationwide.
 
 ## Violin Instructor | Freelance
+era: college
 
 ![](/images/initiatives/work/e6b19de842fe1b6bd77a3e03e1e3f903.jpg)
 
@@ -368,6 +377,7 @@ As a freelance Violin Instructor, I passionately shared my knowledge and love fo
 I successfully combined my passion for music with leadership and communication skills. Witnessing students' growth and progress in their musical abilities—even beyond my formal instruction—was a deeply rewarding experience.
 
 ## Community Development Liaison | Maine Township High School District 207 | Internship
+era: college
 
 youtube:buHJGR0Ch80
 
@@ -408,6 +418,7 @@ During this internship, I cultivated partnerships with esteemed organizations su
 These partnerships expanded the reach of our community development efforts at both the school and district levels. The internship was a rewarding experience, and I am proud of the lasting impact achieved through these collaborative efforts.
 
 ## Operations Intern | SPEAK Des Plaines | Internship
+era: college
 
 ![](/images/initiatives/work/d14f9561353753081ac91bc4e7426d91.jpg)
 
@@ -446,6 +457,7 @@ In my role as an Operations Intern, I collaborated closely with local leaders an
 This role equipped me with valuable skills in event planning and community development. I take pride in contributing to the organization's mission and am eager to apply these skills in future endeavors to help residents remain informed and involved.
 
 ## Sales Representative | Paramount Lead Solutions | Part-time
+era: college
 
 ![](/images/initiatives/work/6f9586d7cb5a2b1156bc37ea40208cb0.jpg)
 

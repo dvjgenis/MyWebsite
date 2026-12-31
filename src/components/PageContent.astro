@@ -1,7 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import PageHeader from "./PageHeader.astro";
+import SectionNav from "./SectionNav.astro";
 import Quote from "./Quote.astro";
+import RelatedLinks from "./RelatedLinks.astro";
 import PageNav from "./PageNav.astro";
+import { COLLEGE_ONLY_NOTE, COLLEGE_ONLY_PAGES } from "../lib/era.js";
+import { introFor } from "../data/page-intros";
+import { relatedBySlug } from "../data/related";
 
 interface Crumb {
   label: string;
@@ -25,72 +31,45 @@ interface Props {
 const { page, Content, showDescription = true, parent, prev, next } = Astro.props;
 const { title, quote, quoteAuthor, heroImage } = page.data;
 const kind = page.data.slug.split("/").pop() ?? "page";
-const hasHero = Boolean(heroImage);
+const collegeOnlyNote = COLLEGE_ONLY_PAGES.has(page.data.slug) ? COLLEGE_ONLY_NOTE : "";
+const intro = showDescription ? introFor(page.data.slug, page.data.description) : "";
+const related = relatedBySlug[page.data.slug] ?? [];
+const headerAlt = title;
 ---
 
-<article class:list={["page-article", hasHero && "page-article--banner"]} data-kind={kind} data-slug={page.data.slug}>
-  {
-    hasHero && (
-      <header class="page-hero">
-        <div class="page-hero-media">
-          <img src={heroImage} alt="" width="1600" height="640" decoding="async" fetchpriority="high" />
-        </div>
-        <div class="page-hero-copy">
-          <h1 class="page-hero-title">{title}</h1>
-          {showDescription && page.data.description && <p class="page-hero-dek">{page.data.description}</p>}
-          <slot name="hero-actions" />
-        </div>
-      </header>
-    )
-  }
+<article class="page-article" data-kind={kind} data-slug={page.data.slug}>
+  <PageHeader
+    title={title}
+    intro={intro}
+    eraNote={collegeOnlyNote}
+    image={heroImage}
+    imageAlt={heroImage ? headerAlt : ""}
+  >
+    <slot name="hero-actions" slot="actions" />
+  </PageHeader>
 
-  <div class:list={["page-shell", hasHero && "page-shell--after-banner"]}>
-    {
-      !hasHero && (
-        <header class="page-masthead stagger-in">
-          <h1 class="page-title">{title}</h1>
-          {showDescription && page.data.description && <p class="page-dek">{page.data.description}</p>}
-        </header>
-      )
-    }
+  <div class="page-shell">
     {
       quote && (
-        <div class:list={["page-pullquote", hasHero && "page-pullquote--banner"]}>
+        <div class="page-pullquote">
           <Quote quote={quote} author={quoteAuthor} />
         </div>
       )
     }
 
-  <slot name="after-intro" />
+    <slot name="after-intro" />
 
     <div class="page-layout">
-    <nav class="page-index" data-page-index hidden aria-label="On this page">
-      <button
-        type="button"
-        class="page-index-toggle"
-        data-page-index-toggle
-        aria-expanded="false"
-        aria-controls="page-index-panel"
-      >
-        <span class="page-index-toggle-copy">
-          <span class="page-index-toggle-kicker">On this page</span>
-          <span class="page-index-toggle-current" data-page-index-current>Sections</span>
-        </span>
-        <svg class="page-index-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-        </svg>
-      </button>
-      <p class="page-index-kicker">On this page</p>
-      <div class="page-index-panel" id="page-index-panel">
-        <div class="page-index-links"></div>
+      <SectionNav />
+      <div class="prose-site page-entries" data-page-entries>
+        <Content />
       </div>
-    </nav>
-    <div class="prose-site page-entries" data-page-entries>
-      <Content />
     </div>
-  </div>
 
-  <PageNav parent={parent} prev={prev} next={next} />
+    <slot name="after-content" />
+
+    <RelatedLinks links={related} />
+    <PageNav parent={parent} prev={prev} next={next} />
   </div>
 </article>
 
@@ -157,7 +136,7 @@ const hasHero = Boolean(heroImage);
         if (!nav.contains(event.target)) setOpen(false);
       });
     }
-    const cards = [...root.querySelectorAll(".entry-card")];
+    const cards = [...root.querySelectorAll(".entry-card, .timeline-entry, .speaking-row, .journal-expand, .photo-gallery-item")];
     if (cards.length < 3) {
       nav.hidden = true;
       setIndexHeight();
@@ -166,12 +145,18 @@ const hasHero = Boolean(heroImage);
 
     nav.hidden = false;
     for (const child of root.children) {
-      if (child.classList.contains("entry-group-label")) {
+      if (child.classList.contains("entry-group-label") || child.classList.contains("era-divider")) {
+        const heading = child.classList.contains("era-divider")
+          ? child.querySelector(".era-divider-label")
+          : child;
+        const id = heading?.id || child.id;
+        const label = heading?.textContent?.trim() || child.textContent.trim();
+        if (!id || !label) continue;
         const a = document.createElement("a");
-        a.href = `#${child.id}`;
+        a.href = `#${id}`;
         a.className = "page-index-link page-index-link--group";
-        a.textContent = child.textContent.trim();
-        a.dataset.target = child.id;
+        a.textContent = label;
+        a.dataset.target = id;
         links.append(a);
         continue;
       }
@@ -186,8 +171,17 @@ const hasHero = Boolean(heroImage);
         mosaicCards.forEach((card) => addLink(links, card));
         continue;
       }
-      if (child.classList.contains("entry-card") && !child.classList.contains("entry-card--person")) {
+      if (
+        (child.classList.contains("entry-card") ||
+          child.classList.contains("timeline-entry") ||
+          child.classList.contains("speaking-row") ||
+          child.classList.contains("journal-expand")) &&
+        !child.classList.contains("entry-card--person")
+      ) {
         addLink(links, child);
+      }
+      if (child.classList.contains("timeline") || child.classList.contains("project-grid") || child.classList.contains("volunteer-grid")) {
+        [...child.children].forEach((card) => addLink(links, card));
       }
     }
 
@@ -200,7 +194,7 @@ const hasHero = Boolean(heroImage);
     const first = links.querySelector(".page-index-link");
     if (first?.dataset.target) setActive(first.dataset.target);
 
-    const targets = [...root.querySelectorAll(".entry-card h2[id], .entry-group-label[id]")];
+    const targets = [...root.querySelectorAll(".entry-card h2[id], .timeline-entry[id], .journal-expand[id], .entry-group-label[id], .era-divider-label[id], .photo-gallery-item[id]")];
     observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -233,7 +227,19 @@ const hasHero = Boolean(heroImage);
 
     const person = img.closest(".entry-card--person, .entry-card--profile");
     if (person) {
-      img.style.objectPosition = ar < 0.92 ? "center 28%" : "center 42%";
+      const faceBySrc = [
+        ["6571c5e9ed1ad0345a240fc9539849ba", "32% 38%"],
+        ["dde71d02252950da5bb45d9a9a2e7772", "center 30%"],
+        ["2e9d58e0df30bc91d0dbde678258a83c", "40% 30%"],
+        ["06ae3c05795d4f21eac858feb51ec3a0", "center 28%"],
+        ["0d86e593873baaba87fbe66aa0ffdb89", "center 32%"],
+        ["bc622cb9ba346ee81cc7fd545e9dc596", "center 36%"],
+        ["cf4421b324f9e2430e043c8f4af6a962", "center 32%"],
+        ["3de78c8adf7042162828492117a9a23d", "center 30%"],
+        ["53b33d7dcb39f659129185d1f79d302c", "center 42%"],
+      ];
+      const hit = faceBySrc.find(([id]) => img.src.includes(id));
+      img.style.objectPosition = hit ? hit[1] : ar < 0.92 ? "center 30%" : "center 34%";
     }
 
     const carousel = img.closest(".site-carousel--image");
@@ -284,33 +290,17 @@ const hasHero = Boolean(heroImage);
     });
   }
 
+  import { bindSiteUi } from "../lib/site-ui.js";
+  document.addEventListener("astro:page-load", bindSiteUi);
+  bindSiteUi();
   document.addEventListener("astro:page-load", initPageIndex);
   document.addEventListener("astro:page-load", markMediaFrames);
   document.addEventListener("astro:page-load", lockMediaDrag);
   document.addEventListener("astro:page-load", initCarousels);
-  document.addEventListener("astro:page-load", plantBackgroundHint);
   initPageIndex();
   markMediaFrames();
   lockMediaDrag();
   initCarousels();
-  plantBackgroundHint();
-
-  function plantBackgroundHint() {
-    document.querySelectorAll(".egg-hint").forEach((el) => el.remove());
-    const article = document.querySelector('[data-slug="about/background"]');
-    if (!(article instanceof HTMLElement)) return;
-    const cards = [...article.querySelectorAll(".entry-card")].filter((card) => {
-      const title = card.querySelector("h2")?.textContent ?? "";
-      return !/table of contents/i.test(title);
-    });
-    if (!cards.length) return;
-    const card = cards[Math.floor(Math.random() * cards.length)];
-    const hint = document.createElement("p");
-    hint.className = "egg-hint";
-    hint.textContent = "hint: 0324";
-    const body = card.querySelector(".entry-body");
-    (body ?? card).append(hint);
-  }
 
   function pauseSlideMedia(slide) {
     slide?.querySelectorAll("iframe").forEach((iframe) => {

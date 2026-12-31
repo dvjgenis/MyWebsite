@@ -1,0 +1,28 @@
+---
+interface Props {
+  id?: string;
+  title: string;
+  summary?: string;
+  date?: string;
+  featured?: boolean;
+  kind?: string;
+}
+
+const { id, title, summary, date, featured = false, kind } = Astro.props;
+---
+
+<article
+  class:list={["entry-card", featured && "entry-card--featured"]}
+  id={id}
+  data-kind={kind}
+  data-anchor={id}
+>
+  <header class="entry-head">
+    {date && <p class="date-label">{date}</p>}
+    <h2>{title}</h2>
+    {summary && <p class="timeline-result">{summary}</p>}
+  </header>
+  <div class="entry-body">
+    <slot />
+  </div>
+</article>

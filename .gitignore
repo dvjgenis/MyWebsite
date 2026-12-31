@@ -26,6 +26,17 @@ npm-debug.log*
 # astro
 .astro/
 
+# generated responsive image variants (originals stay in public/images)
+public/images/**/*.480.webp
+public/images/**/*.800.webp
+public/images/**/*.1200.webp
+public/images/**/*.1600.webp
+public/images/**/*.480.avif
+public/images/**/*.800.avif
+public/images/**/*.1200.avif
+public/images/**/*.1600.avif
+public/images/.responsive-manifest.json
+
 # local-only: agent context, migration notes, unused export images (never commit)
 archive/
 

@@ -1,0 +1,24 @@
+---
+interface Props {
+  id: string;
+  org: string;
+  dates?: string;
+  result?: string;
+  open?: boolean;
+}
+
+const { id, org, dates, result, open = false } = Astro.props;
+---
+
+<details class="timeline-entry" id={id} open={open} data-anchor={id}>
+  <summary>
+    {dates && <span class="timeline-date date-label">{dates}</span>}
+    <span class="timeline-card">
+      <span class="timeline-org">{org}</span>
+      {result && <span class="timeline-result">{result}</span>}
+    </span>
+  </summary>
+  <div class="timeline-body">
+    <slot />
+  </div>
+</details>

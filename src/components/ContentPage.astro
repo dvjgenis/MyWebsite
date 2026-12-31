@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import PageContent from "./PageContent.astro";
 import ColorTile from "./ColorTile.astro";
-import ResumePill from "./ResumePill.astro";
 import VisitedMap from "./VisitedMap.astro";
 import { getPageBySlug, getPageData } from "../lib/pages";
 import { getSiblings, pageCrumbs } from "../data/navigation";
@@ -22,7 +21,6 @@ const siblings = getSiblings(pageSlug);
 const isLeadershipHub = pageSlug === "initiatives/leadership";
 const isSpeakingHub = pageSlug === "initiatives/speaking";
 const isAbroadHub = pageSlug === "initiatives/abroad";
-const showResumePill = pageSlug === "about/education" || pageSlug === "initiatives/work";
 const showVisitedMap = pageSlug === "initiatives/travels";
 
 const leadershipCards = isLeadershipHub
@@ -75,17 +73,21 @@ const abroadCard = isAbroadHub
     prev={siblings.prev}
     next={siblings.next}
   >
-    {showResumePill && <ResumePill slot="hero-actions" />}
     {showVisitedMap && <VisitedMap slot="after-intro" />}
     {
       isLeadershipHub && (
-        <section slot="after-intro" class="hub-continue" aria-label="Leadership program pages">
+        <section slot="after-content" class="hub-continue" aria-label="Leadership program pages">
           <p class="hub-continue-kicker">Program pages</p>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {leadershipCards.map((card, i) => (
-              <ColorTile {...card} delay={i * 40} dense />
+          <ul class="essay-index">
+            {leadershipCards.map((card) => (
+              <li>
+                <a href={card.href}>
+                  <span class="font-display text-lg">{card.title}</span>
+                  {card.description && <span class="date-label">{card.description}</span>}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )
     }

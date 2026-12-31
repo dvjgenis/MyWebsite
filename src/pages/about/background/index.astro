@@ -1,5 +1,71 @@
 ---
-import ContentPage from "../../../components/ContentPage.astro";
+import Base from "../../../layouts/Base.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import RelatedLinks from "../../../components/RelatedLinks.astro";
+import PageNav from "../../../components/PageNav.astro";
+import { getPageBySlug } from "../../../lib/pages";
+import { getSiblings, pageCrumbs } from "../../../data/navigation";
+import { relatedBySlug } from "../../../data/related";
+import { essayHashMap, getEssays } from "../../../lib/essays";
+
+const pageSlug = "about/background";
+const result = await getPageBySlug(pageSlug);
+if (!result) return Astro.redirect("/404");
+const { page } = result;
+const crumb = pageCrumbs[pageSlug];
+const siblings = getSiblings(pageSlug);
+const essays = getEssays();
+const featured = essays[0];
+const rest = essays.slice(1);
+const hashMap = essayHashMap();
 ---
 
-<ContentPage slug="about/background" />
+<Base
+  title={page.data.title}
+  description={page.data.description}
+  section={crumb?.section}
+  parent={crumb ? { label: crumb.label, href: crumb.href } : undefined}
+  image={page.data.heroImage}
+>
+  <article class="page-article" data-slug={pageSlug} data-essay-hash-map={JSON.stringify(hashMap)}>
+    <PageHeader
+      title={page.data.title}
+      intro={page.data.description}
+      image={page.data.heroImage}
+      imageAlt="Photo from my background essays"
+    />
+    <div class="page-shell">
+      {
+        featured && (
+          <a class="essay-feature" href={`/about/background/${featured.slug}/`}>
+            <p class="date-label">
+              {featured.dateLabel} · {featured.readingMinutes} min read
+            </p>
+            <h2 class="font-display text-3xl tracking-tight">{featured.title}</h2>
+            <p class="text-ink-muted" style="max-width: var(--measure)">{featured.excerpt}</p>
+          </a>
+        )
+      }
+      <div class="essay-index">
+        {
+          rest.map((essay) => (
+            <a href={`/about/background/${essay.slug}/`} id={essay.id}>
+              <span class="font-display text-lg">{essay.title}</span>
+              <span class="date-label">
+                {essay.dateLabel} · {essay.readingMinutes} min read
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <RelatedLinks links={relatedBySlug[pageSlug]} />
+      <PageNav parent={siblings.parent} prev={siblings.prev} next={siblings.next} />
+    </div>
+  </article>
+</Base>
+
+<script>
+  import { bindSiteUi } from "../../../lib/site-ui.js";
+  bindSiteUi();
+  document.addEventListener("astro:page-load", bindSiteUi);
+</script>

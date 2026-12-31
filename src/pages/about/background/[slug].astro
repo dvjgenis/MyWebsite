@@ -1,0 +1,72 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageNav from "../../../components/PageNav.astro";
+import RelatedLinks from "../../../components/RelatedLinks.astro";
+import { getEssays } from "../../../lib/essays";
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import { rehypeEssayLayout } from "../../../lib/rehype-essay-layout.js";
+import { rehypeMedia } from "../../../lib/rehype-media.js";
+
+export function getStaticPaths() {
+  return getEssays().map((essay) => ({ params: { slug: essay.slug } }));
+}
+
+const essays = getEssays();
+const essay = essays.find((item) => item.slug === Astro.params.slug);
+if (!essay) return Astro.redirect("/about/background/");
+
+const index = essays.findIndex((item) => item.slug === essay.slug);
+const prev = essays[index + 1];
+const next = essays[index - 1];
+
+const processor = await createMarkdownProcessor({
+  rehypePlugins: [rehypeEssayLayout, rehypeMedia],
+});
+const rendered = await processor.render(essay.markdown);
+---
+
+<Base
+  title={essay.title}
+  description={essay.excerpt}
+  section={essay.title}
+  parent={{ label: "Background", href: "/about/background/" }}
+  image={essay.image}
+>
+  <article class="page-article" data-slug="about/background-essay">
+    <div class="page-shell">
+      <header class="essay-masthead">
+        <p class="date-label">
+          <a href="/about/background/">Background</a>
+          · {essay.dateLabel} · {essay.readingMinutes} min read
+        </p>
+        <h1 class="page-header-title" id={essay.id}>{essay.title}</h1>
+      </header>
+      <div class="prose-site essay-reading mt-6" data-essay-gallery set:html={rendered.code} />
+      <RelatedLinks
+        links={[
+          { title: "All essays", href: "/about/background/" },
+          { title: "About Me", href: "/about/" },
+        ]}
+      />
+      <PageNav
+        parent={{ label: "Background", href: "/about/background/" }}
+        prev={prev ? { title: prev.title, href: `/about/background/${prev.slug}/` } : undefined}
+        next={next ? { title: next.title, href: `/about/background/${next.slug}/` } : undefined}
+      />
+    </div>
+  </article>
+
+  <div class="lightbox" data-lightbox hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" tabindex="-1">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close photo">
+        Close
+      </button>
+      <img data-lightbox-image alt="" />
+      <p class="lightbox-caption" id="lightbox-caption" data-lightbox-caption></p>
+      <div class="lightbox-nav">
+        <button type="button" class="lightbox-prev" data-lightbox-prev aria-label="Previous photo">Previous</button>
+        <button type="button" class="lightbox-next" data-lightbox-next aria-label="Next photo">Next</button>
+      </div>
+    </div>
+  </div>
+</Base>

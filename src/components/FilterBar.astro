@@ -1,0 +1,30 @@
+---
+interface Option {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  label: string;
+  name: string;
+  options: Option[];
+  value?: string;
+}
+
+const { label, name, options, value = "all" } = Astro.props;
+---
+
+<div class="filter-bar" role="toolbar" aria-label={label} data-filter-bar={name}>
+  {
+    options.map((option) => (
+      <button
+        type="button"
+        class:list={["filter-bar-btn", option.id === value && "is-active"]}
+        data-filter-value={option.id}
+        aria-pressed={option.id === value ? "true" : "false"}
+      >
+        {option.label}
+      </button>
+    ))
+  }
+</div>

@@ -6,7 +6,11 @@ const surpriseRoutesJson = JSON.stringify(surpriseRoutes);
 const path = Astro.url.pathname;
 
 function isActive(href: string) {
-  return href === "/" ? path === "/" : path === href || path.startsWith(href);
+  if (href === "/") return path === "/";
+  if (href === "/initiatives/") {
+    return path === "/initiatives/" || (path.startsWith("/initiatives/") && !path.startsWith("/initiatives/work"));
+  }
+  return path === href || path.startsWith(href);
 }
 ---
 
@@ -58,12 +62,22 @@ function isActive(href: string) {
                                 {child.label}
                               </a>
                               {child.children?.map((gc) => (
-                                <a
-                                  href={gc.href}
-                                  class="block pl-8 pr-4 py-1.5 text-xs text-ink-muted hover:text-ink hover:bg-paper-dark/70 transition-colors"
-                                >
-                                  {gc.label}
-                                </a>
+                                <>
+                                  <a
+                                    href={gc.href}
+                                    class="block pl-8 pr-4 py-1.5 text-xs text-ink-muted hover:text-ink hover:bg-paper-dark/70 transition-colors"
+                                  >
+                                    {gc.label}
+                                  </a>
+                                  {gc.children?.map((ggc) => (
+                                    <a
+                                      href={ggc.href}
+                                      class="block pl-12 pr-4 py-1.5 text-xs text-ink-muted hover:text-ink hover:bg-paper-dark/70 transition-colors"
+                                    >
+                                      {ggc.label}
+                                    </a>
+                                  ))}
+                                </>
                               ))}
                             </div>
                           ))
@@ -202,9 +216,27 @@ function isActive(href: string) {
                     Overview
                   </a>
                   {item.children.map((child) => (
-                    <a href={child.href} data-nav-href={child.href} class="mobile-nav-sublink">
-                      {child.label}
-                    </a>
+                    <>
+                      <a href={child.href} data-nav-href={child.href} class="mobile-nav-sublink">
+                        {child.label}
+                      </a>
+                      {child.children?.map((gc) => (
+                        <>
+                          <a href={gc.href} data-nav-href={gc.href} class="mobile-nav-sublink mobile-nav-sublink--nested">
+                            {gc.label}
+                          </a>
+                          {gc.children?.map((ggc) => (
+                            <a
+                              href={ggc.href}
+                              data-nav-href={ggc.href}
+                              class="mobile-nav-sublink mobile-nav-sublink--nested"
+                            >
+                              {ggc.label}
+                            </a>
+                          ))}
+                        </>
+                      ))}
+                    </>
                   ))}
                 </div>
               </details>
@@ -245,7 +277,12 @@ function isActive(href: string) {
     const path = window.location.pathname;
     document.querySelectorAll("[data-nav-href]").forEach((el) => {
       const href = el.getAttribute("data-nav-href") ?? "";
-      const active = href === "/" ? path === "/" : path === href || path.startsWith(href);
+      const active =
+        href === "/"
+          ? path === "/"
+          : href === "/initiatives/"
+            ? path === "/initiatives/" || (path.startsWith("/initiatives/") && !path.startsWith("/initiatives/work"))
+            : path === href || path.startsWith(href);
       el.classList.toggle("is-active", active);
       if (active) el.setAttribute("aria-current", "page");
       else el.removeAttribute("aria-current");

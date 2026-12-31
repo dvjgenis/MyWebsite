@@ -1,5 +1,5 @@
 ---
-export type ConnectIconName = "linkedin" | "instagram" | "blinq" | "resume";
+export type ConnectIconName = "linkedin" | "instagram" | "blinq";
 
 interface Props {
   name: ConnectIconName;
@@ -28,18 +28,6 @@ const { name, class: className = "h-5 w-5" } = Astro.props;
     <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7.5A2.5 2.5 0 016.5 5h11A2.5 2.5 0 0120 7.5v9A2.5 2.5 0 0117.5 19h-11A2.5 2.5 0 014 16.5v-9z" />
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 9h8M8 12.5h5.5" />
-    </svg>
-  )
-}
-{
-  name === "resume" && (
-    <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="1.75"
-        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-      />
     </svg>
   )
 }

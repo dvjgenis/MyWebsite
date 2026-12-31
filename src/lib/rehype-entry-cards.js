@@ -1,3 +1,18 @@
+import {
+  ERA_COLLEGE,
+  ERA_COLLEGE_ID,
+  ERA_COLLEGE_LABEL,
+  ERA_GRADUATION_ID,
+  ERA_GRADUATION_LABEL,
+  ERA_NOW,
+  ERA_NOW_ID,
+  ERA_NOW_LABEL,
+  ERA_PAGES,
+  ERA_TRAVELS_PAGE,
+  eraDividerHast,
+  parseEraValue,
+} from "./era.js";
+
 function nodeText(node) {
   if (!node) return "";
   if (node.type === "text") return node.value || "";
@@ -15,9 +30,38 @@ function isElement(node, tag) {
   return node?.type === "element" && (!tag || node.tagName === tag);
 }
 
+function eraFromNode(node) {
+  if (!node) return null;
+  if (node.type === "comment" || node.type === "raw") return parseEraValue(node.value);
+  if (node.type === "text" && /era:\s*(now|college)/i.test(node.value || "") && /<!--/.test(node.value || "")) {
+    return parseEraValue(node.value);
+  }
+  if (isElement(node, "p")) {
+    const text = nodeText(node).trim();
+    if (/^era:\s*(now|college)$/i.test(text)) return parseEraValue(text);
+  }
+  return null;
+}
+
+function stripEraNodes(nodes) {
+  let era = null;
+  const kept = [];
+  for (const node of nodes || []) {
+    const parsed = eraFromNode(node);
+    if (parsed) {
+      era = parsed;
+      continue;
+    }
+    kept.push(node);
+  }
+  return { era, nodes: kept };
+}
+
 function isBlank(node) {
   if (!node) return true;
+  if (node.type === "comment" || node.type === "raw") return true;
   if (node.type === "text") return !String(node.value || "").trim();
+  if (eraFromNode(node)) return true;
   if (node.type === "element") {
     if (["br", "hr"].includes(node.tagName)) return true;
     if (["img", "iframe", "video", "svg", "picture", "source"].includes(node.tagName)) return false;
@@ -100,7 +144,7 @@ function shortLabel(text) {
     .split("—")[0]
     .replace(/\s*\(\d{1,2}\.\d{2}\.\d{2,4}\)\s*$/, "")
     .trim();
-  return cut.length > 48 ? `${cut.slice(0, 46).trim()}…` : cut;
+  return cut;
 }
 
 function splitHeading(title) {
@@ -1169,32 +1213,49 @@ export function rehypeEntryCards() {
     const nodes = tree.children || [];
     if (!nodes.some((n) => isElement(n, "h2"))) return;
 
-    const intro = [];
+    const introRaw = [];
     let i = 0;
     while (i < nodes.length && !isElement(nodes[i], "h2")) {
-      intro.push(nodes[i]);
+      introRaw.push(nodes[i]);
       i += 1;
     }
+    const intro = stripEraNodes(introRaw).nodes;
 
     const sections = [];
     while (i < nodes.length) {
       const heading = nodes[i];
       i += 1;
-      const body = [];
+      const bodyRaw = [];
       while (i < nodes.length && !isElement(nodes[i], "h2")) {
-        body.push(nodes[i]);
+        bodyRaw.push(nodes[i]);
         i += 1;
       }
+      const { era, nodes: body } = stripEraNodes(bodyRaw);
       const title = nodeText(heading).trim();
       const linked = (heading.children || []).some((n) => isElement(n, "a"));
       sections.push({
         heading,
         body,
         title,
+        era,
         person:
           pageSlug !== "initiatives/travels" && !linked && isPersonHeading(title),
         empty: body.every(isBlank),
       });
+    }
+
+    if (ERA_PAGES.has(pageSlug)) {
+      let inherited = ERA_COLLEGE;
+      for (const section of sections) {
+        if (section.era === ERA_NOW || section.era === ERA_COLLEGE) {
+          inherited = section.era;
+        } else if (section.person) {
+          section.era = inherited;
+        } else {
+          section.era = ERA_COLLEGE;
+          inherited = ERA_COLLEGE;
+        }
+      }
     }
 
     const out = [];
@@ -1202,148 +1263,185 @@ export function rehypeEntryCards() {
       out.push(el("div", { className: ["page-lede"] }, intro));
     }
 
-    let mosaic = null;
-    const closeMosaic = () => {
-      if (!mosaic) return;
-      if (mosaic.children.length === 1) out.push(mosaic.children[0]);
-      else {
-        const photoMosaic = mosaic.children.some((child) => classList(child).includes("entry-card--photo"));
-        if (mosaic.children.length === 4 && !photoMosaic) {
-          mosaic.properties.className = ["entry-mosaic", "entry-mosaic--quad"];
+    const appendSections = (sectionList) => {
+      let mosaic = null;
+      const closeMosaic = () => {
+        if (!mosaic) return;
+        if (mosaic.children.length === 1) out.push(mosaic.children[0]);
+        else {
+          const photoMosaic = mosaic.children.some((child) => classList(child).includes("entry-card--photo"));
+          if (mosaic.children.length === 4 && !photoMosaic) {
+            mosaic.properties.className = ["entry-mosaic", "entry-mosaic--quad"];
+          }
+          out.push(mosaic);
         }
-        out.push(mosaic);
-      }
-      mosaic = null;
-    };
+        mosaic = null;
+      };
 
-    let illinoisCards = [];
-    const flushIllinois = () => {
-      if (!illinoisCards.length) return;
-      closeMosaic();
-      if (illinoisCards.length <= 3) {
-        mosaic = el("div", { className: ["entry-mosaic"] }, illinoisCards);
+      let illinoisCards = [];
+      const flushIllinois = () => {
+        if (!illinoisCards.length) return;
         closeMosaic();
-      } else {
-        out.push(wrapResourceCarousel(illinoisCards));
-      }
-      illinoisCards = [];
-    };
+        if (illinoisCards.length <= 3) {
+          mosaic = el("div", { className: ["entry-mosaic"] }, illinoisCards);
+          closeMosaic();
+        } else {
+          out.push(wrapResourceCarousel(illinoisCards));
+        }
+        illinoisCards = [];
+      };
 
-    let foodCards = [];
-    const flushFood = () => {
-      if (!foodCards.length) return;
-      closeMosaic();
-      if (foodCards.length <= 1) out.push(...foodCards);
-      else out.push(wrapFoodCarousel(foodCards));
-      foodCards = [];
-    };
-
-    let index = 0;
-    while (index < sections.length) {
-      const section = sections[index];
-      const id = section.heading.properties?.id || slugify(section.title);
-
-      if (/^table of contents$/i.test(section.title)) {
-        flushIllinois();
-        flushFood();
+      let foodCards = [];
+      const flushFood = () => {
+        if (!foodCards.length) return;
         closeMosaic();
-        out.push(
-          el("nav", { className: ["entry-toc"], id, hidden: true, "aria-hidden": "true" }, [
-            section.heading,
-            ...section.body,
-          ]),
-        );
-        index += 1;
-        continue;
-      }
+        if (foodCards.length <= 1) out.push(...foodCards);
+        else out.push(wrapFoodCarousel(foodCards));
+        foodCards = [];
+      };
 
-      if (section.empty && !section.person) {
-        flushIllinois();
-        flushFood();
-        closeMosaic();
-        section.heading.properties ||= {};
-        section.heading.properties.className = [...classList(section.heading), "entry-group-label"];
-        section.heading.properties.id = id;
-        out.push(section.heading);
-        index += 1;
-        continue;
-      }
+      const markEra = (node, era) => {
+        if (!era || !node?.properties) return node;
+        node.properties["data-era"] = era;
+        return node;
+      };
 
-      if (section.person) {
+      let index = 0;
+      while (index < sectionList.length) {
+        const section = sectionList[index];
+        const id = section.heading.properties?.id || slugify(section.title);
+
+        if (/^table of contents$/i.test(section.title)) {
+          flushIllinois();
+          flushFood();
+          closeMosaic();
+          out.push(
+            el("nav", { className: ["entry-toc"], id, hidden: true, "aria-hidden": "true" }, [
+              section.heading,
+              ...section.body,
+            ]),
+          );
+          index += 1;
+          continue;
+        }
+
+        if (section.empty && !section.person) {
+          flushIllinois();
+          flushFood();
+          closeMosaic();
+          section.heading.properties ||= {};
+          section.heading.properties.className = [...classList(section.heading), "entry-group-label"];
+          section.heading.properties.id = id;
+          if (section.era) section.heading.properties["data-era"] = section.era;
+          out.push(section.heading);
+          index += 1;
+          continue;
+        }
+
+        if (section.person) {
+          const people = [];
+          while (index < sectionList.length && (sectionList[index].person || sectionList[index].empty)) {
+            if (sectionList[index].person) people.push(sectionList[index]);
+            index += 1;
+          }
+          flushIllinois();
+          flushFood();
+          closeMosaic();
+          if (people.length >= 2) {
+            out.push(
+              markEra(el("div", { className: ["entry-people"] }, people.map(personCard)), section.era),
+            );
+          } else if (people.length === 1) {
+            out.push(markEra(sectionCard(people[0], [], { useCarousel, pageSlug }).card, people[0].era));
+          }
+          continue;
+        }
+
         const people = [];
-        while (index < sections.length && (sections[index].person || sections[index].empty)) {
-          if (sections[index].person) people.push(sections[index]);
-          index += 1;
+        index += 1;
+        while (index < sectionList.length) {
+          const next = sectionList[index];
+          if (next.person) {
+            people.push(next);
+            index += 1;
+            continue;
+          }
+          if (next.empty && people.length) {
+            index += 1;
+            continue;
+          }
+          break;
+        }
+
+        const nestPeople = people.length >= 2;
+        const featuredPeople = nestPeople ? [] : people;
+        const { card, mosaic: inMosaic, illinoisCarousel, foodCarousel } = sectionCard(
+          section,
+          nestPeople ? people : [],
+          {
+            useCarousel,
+            pageSlug,
+          },
+        );
+        markEra(card, section.era);
+        if (illinoisCarousel) {
+          flushFood();
+          closeMosaic();
+          illinoisCards.push(card);
+          continue;
+        }
+        if (foodCarousel) {
+          flushIllinois();
+          closeMosaic();
+          foodCards.push(card);
+          continue;
         }
         flushIllinois();
         flushFood();
-        closeMosaic();
-        if (people.length >= 2) {
-          out.push(el("div", { className: ["entry-people"] }, people.map(personCard)));
-        } else if (people.length === 1) {
-          out.push(sectionCard(people[0], [], { useCarousel, pageSlug }).card);
+        if (inMosaic) {
+          if (!mosaic) mosaic = el("div", { className: ["entry-mosaic"] }, []);
+          mosaic.children.push(card);
+        } else {
+          closeMosaic();
+          out.push(card);
         }
-        continue;
+        if (featuredPeople.length) {
+          closeMosaic();
+          for (const person of featuredPeople) {
+            out.push(markEra(sectionCard(person, [], { useCarousel, pageSlug }).card, person.era));
+          }
+        }
       }
 
-      const people = [];
-      index += 1;
-      while (index < sections.length) {
-        const next = sections[index];
-        if (next.person) {
-          people.push(next);
-          index += 1;
-          continue;
-        }
-        if (next.empty && people.length) {
-          index += 1;
-          continue;
-        }
-        break;
-      }
-
-      const nestPeople = people.length >= 2;
-      const featuredPeople = nestPeople ? [] : people;
-      const { card, mosaic: inMosaic, illinoisCarousel, foodCarousel } = sectionCard(
-        section,
-        nestPeople ? people : [],
-        {
-          useCarousel,
-          pageSlug,
-        },
-      );
-      if (illinoisCarousel) {
-        flushFood();
-        closeMosaic();
-        illinoisCards.push(card);
-        continue;
-      }
-      if (foodCarousel) {
-        flushIllinois();
-        closeMosaic();
-        foodCards.push(card);
-        continue;
-      }
       flushIllinois();
       flushFood();
-      if (inMosaic) {
-        if (!mosaic) mosaic = el("div", { className: ["entry-mosaic"] }, []);
-        mosaic.children.push(card);
+      closeMosaic();
+    };
+
+    if (ERA_PAGES.has(pageSlug)) {
+      const nowSections = sections.filter((section) => section.era === ERA_NOW);
+      const collegeSections = sections.filter((section) => section.era !== ERA_NOW);
+      if (pageSlug === ERA_TRAVELS_PAGE) {
+        appendSections(nowSections);
+        if (nowSections.length && collegeSections.length) {
+          out.push(eraDividerHast(ERA_GRADUATION_LABEL, ERA_GRADUATION_ID));
+        }
+        appendSections(collegeSections);
       } else {
-        closeMosaic();
-        out.push(card);
-      }
-      if (featuredPeople.length) {
-        closeMosaic();
-        for (const person of featuredPeople) {
-          out.push(sectionCard(person, [], { useCarousel, pageSlug }).card);
+        // Only label an era that actually has entries under it.
+        if (nowSections.length) {
+          out.push(eraDividerHast(ERA_NOW_LABEL, ERA_NOW_ID));
+          appendSections(nowSections);
+        }
+        if (collegeSections.length) {
+          out.push(eraDividerHast(ERA_COLLEGE_LABEL, ERA_COLLEGE_ID));
+          appendSections(collegeSections);
         }
       }
+    } else {
+      appendSections(sections);
     }
 
-    flushIllinois();
-    flushFood();
-    closeMosaic();
     tree.children = out;
   };
 }

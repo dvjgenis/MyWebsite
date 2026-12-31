@@ -5,6 +5,8 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { googleSitesRedirects } from "./src/data/navigation.ts";
 import { rehypeEntryCards } from "./src/lib/rehype-entry-cards.js";
+import { rehypeJournalLayout } from "./src/lib/rehype-journal.js";
+import { rehypeMedia } from "./src/lib/rehype-media.js";
 
 /** Prefer unsuffixed keys so `/about-me` and `/about-me/` both resolve. */
 function withSlashVariants(map) {
@@ -164,8 +166,15 @@ export default defineConfig({
   redirects: withSlashVariants(googleSitesRedirects),
   markdown: {
     // Rehype plugins run at markdown compile time; restart `astro dev` after editing them.
-    // cache-bust: zoom hill + zip-line people up (2026-09-21e)
-    rehypePlugins: [rehypeYoutubeEmbeds, rehypeMatchTocIds, rehypeVerseQuotes, rehypeEntryCards],
+    // cache-bust: education titles, first school open (2026-12-31d)
+    rehypePlugins: [
+      rehypeYoutubeEmbeds,
+      rehypeMatchTocIds,
+      rehypeVerseQuotes,
+      rehypeEntryCards,
+      rehypeJournalLayout,
+      rehypeMedia,
+    ],
   },
   vite: {
     plugins: [tailwindcss()],

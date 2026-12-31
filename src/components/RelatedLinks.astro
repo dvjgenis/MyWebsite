@@ -1,0 +1,28 @@
+---
+interface Link {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  links?: Link[];
+}
+
+const { links = [] } = Astro.props;
+const shown = links.slice(0, 2);
+---
+
+{
+  shown.length > 0 && (
+    <nav class="related-links" aria-label="Related pages">
+      <h2>Related</h2>
+      <ul>
+        {shown.map((link) => (
+          <li>
+            <a href={link.href}>{link.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

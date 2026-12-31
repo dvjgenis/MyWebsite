@@ -28,13 +28,13 @@ export const homeTiles: ColorTileData[] = [
   {
     title: "Initiatives",
     href: "/initiatives/",
-    description: "Work, projects, speaking, study abroad, awards, and travels.",
+    description: "Work, projects, speaking, study abroad, recognitions, and travels.",
     tone: "initiatives",
   },
   {
     title: "Contact",
     href: "/contact/",
-    description: "LinkedIn, resume, and other ways to reach me.",
+    description: "LinkedIn and other ways to reach me.",
     tone: "contact",
   },
 ];
@@ -50,7 +50,7 @@ export const aboutTiles: ColorTileData[] = [
   {
     title: "Education",
     href: "/about/education/",
-    description: "From grade school through my current college experience.",
+    description: "From the Philippines to the iSchool at Illinois.",
     tone: "about",
     bg: "#3d6b4f",
   },
@@ -100,12 +100,19 @@ export const initiativesTiles: ColorTileData[] = [
     bg: "#b85a22",
   },
   {
-    title: "Awards & Certifications",
+    title: "Recognitions & Certifications",
     href: "/initiatives/awards/",
-    description: "Recognitions, awards, scholarships, and certifications.",
+    description: "Recognitions, scholarships, and certifications.",
     tone: "initiatives",
     bg: "#9a4418",
     image: "/images/initiatives/awards/15cff78094ca36f796696c92fca9cc03.jpg",
+  },
+  {
+    title: "Leadership Certification",
+    href: "/initiatives/leadership/",
+    description: "Illinois Leadership Center journey, competencies, and reflection.",
+    tone: "initiatives",
+    bg: "#7a3416",
   },
   {
     title: "Travels",

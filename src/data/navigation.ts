@@ -10,8 +10,6 @@ export const site = {
   description:
     "In these pages, I highlight my technical engineering projects, global volunteer initiatives, and leadership experiences alongside my speaking engagements.",
   url: "https://dulfvincent.com",
-  resume:
-    "https://drive.google.com/file/d/1A7A7vCX-RCuU4M4-kiMEhtevwqRHaQ6O/view?usp=sharing",
   social: {
     instagram: "https://instagram.com/dv.gen14",
     linkedin: "https://linkedin.com/in/dvgenis",
@@ -32,6 +30,20 @@ export function withSlash(href: string): string {
   return `${href}/`;
 }
 
+const leadershipNav: NavItem = {
+  label: "Leadership Certification",
+  href: "/initiatives/leadership/",
+  children: [
+    { label: "Personal Development Plan", href: "/initiatives/leadership/personal-development-plan/" },
+    { label: "Trainings & Workshops", href: "/initiatives/leadership/trainings/" },
+    { label: "I-Programs", href: "/initiatives/leadership/i-programs/" },
+    { label: "Team Experiences", href: "/initiatives/leadership/team-experiences/" },
+    { label: "Leadership Coursework", href: "/initiatives/leadership/coursework/" },
+    { label: "Leadership Certificate Coach", href: "/initiatives/leadership/certificate-coach/" },
+    { label: "Cumulative Reflection", href: "/initiatives/leadership/cumulative-reflection/" },
+  ],
+};
+
 export const navigation: NavItem[] = [
   { label: "Home", href: "/" },
   {
@@ -44,6 +56,7 @@ export const navigation: NavItem[] = [
       { label: "Resources I Love", href: "/about/resources/" },
     ],
   },
+  { label: "Work", href: "/initiatives/work/" },
   {
     label: "Initiatives",
     href: "/initiatives/",
@@ -61,23 +74,9 @@ export const navigation: NavItem[] = [
         children: [{ label: "Abroad Resources", href: "/initiatives/abroad/resources/" }],
       },
       {
-        label: "Awards & Certifications",
+        label: "Recognitions & Certifications",
         href: "/initiatives/awards/",
-        children: [
-          {
-            label: "Leadership Certification",
-            href: "/initiatives/leadership/",
-            children: [
-              { label: "Personal Development Plan", href: "/initiatives/leadership/personal-development-plan/" },
-              { label: "Trainings & Workshops", href: "/initiatives/leadership/trainings/" },
-              { label: "I-Programs", href: "/initiatives/leadership/i-programs/" },
-              { label: "Team Experiences", href: "/initiatives/leadership/team-experiences/" },
-              { label: "Leadership Coursework", href: "/initiatives/leadership/coursework/" },
-              { label: "Leadership Certificate Coach", href: "/initiatives/leadership/certificate-coach/" },
-              { label: "Cumulative Reflection", href: "/initiatives/leadership/cumulative-reflection/" },
-            ],
-          },
-        ],
+        children: [leadershipNav],
       },
       { label: "Travels", href: "/initiatives/travels/" },
     ],
@@ -94,7 +93,7 @@ export const aboutHubCards = [
   {
     slug: "about/education",
     title: "Education",
-    desc: "Traversing my educational journey, spanning from grade school to my current college experience.",
+    desc: "From the Philippines to the iSchool at Illinois.",
   },
   {
     slug: "about/hobbies",
@@ -131,14 +130,24 @@ export const initiativesHubCards = [
   },
   {
     slug: "initiatives/awards",
-    title: "Awards & Certifications",
-    desc: "Recognitions, awards, scholarships, and certifications earned along the way",
+    title: "Recognitions & Certifications",
+    desc: "Recognitions, scholarships, and certifications earned along the way",
   },
   {
     slug: "initiatives/travels",
     title: "Travels",
     desc: "Stories and snapshots from places I have been",
   },
+];
+
+export const initiativesHubCardsWithLeadership = [
+  ...initiativesHubCards.slice(0, 5),
+  {
+    slug: "initiatives/leadership",
+    title: "Leadership Certification",
+    desc: "Illinois Leadership Center journey, competencies, and reflection.",
+  },
+  initiativesHubCards[5],
 ];
 
 export const leadershipHubCards = [
@@ -185,7 +194,7 @@ export const pageCrumbs: Record<string, { label: string; href: string; section: 
     section: "CITL Student Quick Takes series",
   },
   "initiatives/leadership": {
-    label: "Awards & Certifications",
+    label: "Recognitions & Certifications",
     href: "/initiatives/awards/",
     section: "Leadership Certification",
   },
@@ -227,7 +236,7 @@ export const pageCrumbs: Record<string, { label: string; href: string; section: 
   },
   "initiatives/abroad": { label: "Initiatives", href: "/initiatives/", section: "Study Abroad" },
   "initiatives/abroad/resources": { label: "Study Abroad", href: "/initiatives/abroad/", section: "Abroad Resources" },
-  "initiatives/awards": { label: "Initiatives", href: "/initiatives/", section: "Awards & Certifications" },
+  "initiatives/awards": { label: "Initiatives", href: "/initiatives/", section: "Recognitions & Certifications" },
 };
 
 export function getSiblings(slug: string) {
@@ -259,7 +268,7 @@ export const allRoutes: { title: string; href: string; section?: string }[] = [
   { title: "Speaking Engagements", href: "/initiatives/speaking/", section: "Initiatives" },
   { title: "CITL Student Quick Takes series", href: "/initiatives/speaking/citl/", section: "Speaking" },
   { title: "Travels", href: "/initiatives/travels/", section: "Initiatives" },
-  { title: "Leadership Certification", href: "/initiatives/leadership/", section: "Awards & Certifications" },
+  { title: "Leadership Certification", href: "/initiatives/leadership/", section: "Recognitions & Certifications" },
   {
     title: "Personal Development Plan",
     href: "/initiatives/leadership/personal-development-plan/",
@@ -281,15 +290,40 @@ export const allRoutes: { title: string; href: string; section?: string }[] = [
   },
   { title: "Study Abroad", href: "/initiatives/abroad/", section: "Initiatives" },
   { title: "Abroad Resources", href: "/initiatives/abroad/resources/", section: "Study Abroad" },
-  { title: "Awards & Certifications", href: "/initiatives/awards/", section: "Initiatives" },
+  { title: "Recognitions & Certifications", href: "/initiatives/awards/", section: "Initiatives" },
   { title: "Contact", href: "/contact/" },
 ];
+
+export const essayRoutes: { title: string; href: string; section?: string }[] = [
+  { title: "The Dual Cost of Filipino Resiliency", href: "/about/background/the-dual-cost-of-filipino-resiliency/", section: "Background" },
+  { title: "Rest", href: "/about/background/rest/", section: "Background" },
+  { title: "The Art of Uncalculating", href: "/about/background/the-art-of-uncalculating/", section: "Background" },
+  { title: "The Data Gardener", href: "/about/background/the-data-gardener/", section: "Background" },
+  { title: "Does Innovation Actually Make Things Easier?", href: "/about/background/does-innovation-actually-make-things-easier/", section: "Background" },
+  { title: "Hidden Royalty", href: "/about/background/hidden-royalty/", section: "Background" },
+  { title: "Why LLMs CANNOT Replace Human Therapists", href: "/about/background/why-llms-cannot-replace-human-therapists/", section: "Background" },
+  { title: "The Quiet Resurrection", href: "/about/background/the-quiet-resurrection/", section: "Background" },
+  { title: "Innovation vs. Regulation", href: "/about/background/innovation-vs-regulation/", section: "Background" },
+  { title: "Panic, Anxiety, and Depression", href: "/about/background/panic-anxiety-and-depression/", section: "Background" },
+  { title: "Navigating Diversity through Immigration", href: "/about/background/navigating-diversity-through-immigration/", section: "Background" },
+  { title: "History as a Guide to Modern Living Part 1", href: "/about/background/history-as-a-guide-to-modern-living-part-1/", section: "Background" },
+  { title: "A Musical Journey Through Identity and Culture", href: "/about/background/a-musical-journey-through-identity-and-culture/", section: "Background" },
+  { title: "Rooted in Two Worlds", href: "/about/background/rooted-in-two-worlds/", section: "Background" },
+];
+
+allRoutes.push(...essayRoutes);
 
 const leadershipSurpriseSkip = leadershipHubCards
   .filter(({ slug }) => slug !== "initiatives/leadership/cumulative-reflection")
   .map(({ slug }) => `/${slug}/`);
 
-const surpriseSkip = new Set(["/", "/about/", "/initiatives/", ...leadershipSurpriseSkip]);
+const surpriseSkip = new Set([
+  "/",
+  "/about/",
+  "/initiatives/",
+  ...leadershipSurpriseSkip,
+  ...essayRoutes.map((route) => route.href),
+]);
 
 /** Content pages Surprise Me can land on — skip hubs and leadership certification milestones. */
 export const surpriseRoutes = allRoutes
@@ -330,4 +364,5 @@ export const googleSitesRedirects: Record<string, string> = {
   "/initiatives/study-abroad": "/initiatives/abroad/",
   "/initiatives/study-abroad/abroad-resources": "/initiatives/abroad/resources/",
   "/initiatives/scholarships-awards": "/initiatives/awards/",
+  "/timeline": "/",
 };

@@ -1,0 +1,55 @@
+---
+interface Photo {
+  src: string;
+  alt: string;
+  caption: string;
+  id?: string;
+}
+
+interface Props {
+  photos: Photo[];
+  label?: string;
+}
+
+const { photos, label = "Photo gallery" } = Astro.props;
+---
+
+<div class="photo-gallery" data-photo-gallery aria-label={label}>
+  {
+    photos.map((photo, index) => (
+      <button
+        type="button"
+        class="photo-gallery-item snapshot"
+        id={photo.id}
+        data-gallery-index={index}
+        data-gallery-src={photo.src}
+        data-gallery-alt={photo.alt}
+        data-gallery-caption={photo.caption}
+      >
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          width="800"
+          height="600"
+          loading={index === 0 ? "eager" : "lazy"}
+          decoding="async"
+        />
+        <span class="photo-gallery-caption">{photo.caption}</span>
+      </button>
+    ))
+  }
+</div>
+
+<div class="lightbox" data-lightbox hidden>
+  <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" tabindex="-1">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close photo">
+      Close
+    </button>
+    <img data-lightbox-image alt="" />
+    <p class="lightbox-caption" id="lightbox-caption" data-lightbox-caption></p>
+    <div class="lightbox-nav">
+      <button type="button" class="lightbox-prev" data-lightbox-prev aria-label="Previous photo">Previous</button>
+      <button type="button" class="lightbox-next" data-lightbox-next aria-label="Next photo">Next</button>
+    </div>
+  </div>
+</div>

@@ -7,8 +7,9 @@
   },
   "scripts": {
     "sync:media": "node scripts/sync-page-media.mjs",
-    "dev": "npm run sync:media && astro dev",
-    "build": "npm run sync:media && astro build",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "dev": "npm run sync:media && npm run optimize:images && astro dev",
+    "build": "npm run sync:media && npm run optimize:images && rm -rf node_modules/.astro && astro build",
     "preview": "astro preview",
     "extract": "node scripts/extract-export.mjs",
     "organize:media": "node scripts/organize-media.mjs",
@@ -26,6 +27,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "topojson-client": "^3.1.0",
+    "sharp": "^0.34.0",
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
