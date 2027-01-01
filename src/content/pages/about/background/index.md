@@ -65,7 +65,7 @@ And I have zero regrets. It was amazing, and I felt perfectly safe the whole tim
 
 But I really, really didn't think this year would happen. I thought I would've had to extend college one more semester, because I would end up failing my classes since my daily panic attacks wouldn't stop. Or I would stroke out because of all the aches, the vertigo and the stress, or get hospitalized again. I had already been to the ER several times. I believed I'd never travel abroad again, much less alone.
 
-But man, God is so, so, so good. I really would've never made it on my own. I used to pray for the fear to go away. This year He let the fear ride in the passenger seat while He kept His hands on the wheel.
+But man, God is so, so, so good. I really would've never made it on my own. I used to pray for the fear to go away, and this year, I’m just grateful He kept me moving even when it was still there.
 
 For some reason, I just felt this calling to go anyway, something the me from nine months ago would've shut down out of fear, just because I'd be traveling solo again. And don't get me wrong, I did have an anxiety attack my first night in Dubai. But, at the end of the day, do it scared, do it shaking, do it before you're ready—half the thrill is proving your nerves didn't get the final say.
 
