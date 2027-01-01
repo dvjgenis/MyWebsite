@@ -73,7 +73,7 @@ It's a privilege, and only by God's grace, that I'm traveling again. Going abroa
 
 ![Airplane wing over farmland at sunset on a flight](/images/about/background/do-it-scared-flight.jpg)
 
-Six weeks after that boat ride, New Year’s Eve finds me in a downtown Chicago hotel, waiting for midnight fireworks to break over the river as I type the last line. I’m closing the first chapter of my life and stepping into adulthood, being deeply grateful, a little scared, genuinely excited, and committed to showing up and feeling through all of it.
+Six weeks after that boat ride, New Year’s Eve finds me finishing this blog in a downtown Chicago hotel, waiting for midnight fireworks to break over the river. I’m closing the first chapter of my life and stepping into adulthood, being deeply grateful, a little scared, genuinely excited, and committed to showing up and feeling through all of it.
 
 Happy New Year, everyone. Here's to 2027.
 
