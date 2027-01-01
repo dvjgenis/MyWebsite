@@ -67,13 +67,13 @@ But I really, really didn't think this year would happen. I thought I would've h
 
 But man, God is so, so, so good. I really would've never made it on my own. I used to pray for the fear to go away. This year He let the fear ride in the passenger seat while He kept His hands on the wheel.
 
-For some reason, I just felt this calling to go anyway, something the me from nine months ago would've shut down out of fear, just because I'd be traveling solo again. And don't get me wrong, I did have an anxiety attack my first night in Dubai. But then again, sometimes you just gotta do it. Even if you do it scared, anxious, or hesitant, as long as you show up.
+For some reason, I just felt this calling to go anyway, something the me from nine months ago would've shut down out of fear, just because I'd be traveling solo again. And don't get me wrong, I did have an anxiety attack my first night in Dubai. But, at the end of the day, do it scared, do it shaking, do it before you're ready—half the thrill is proving your nerves didn't get the final say.
 
 It's a privilege, and only by God's grace, that I'm traveling again. Going abroad solo again, especially to the Middle East, was my statement to my past self, the guy in the ER who was sure his world had gotten smaller for good. You were wrong, buddy, but I love you all the same. It got bigger. Next week I fly to New York, then San Francisco, for my next business trips.
 
 ![Airplane wing over farmland at sunset on a flight](/images/about/background/do-it-scared-flight.jpg)
 
-And so, six weeks after that boat ride, I'm finishing this blog on New Year's Eve in my hotel in downtown Chicago, ready to watch the fireworks over the river at midnight. Different water, same God. I'm closing out the first chapter of my life and stepping into adulthood. I'm eternally grateful. And I'm going to keep showing up, afraid, excited, and whatever else I get to feel along the way.
+Six weeks after that boat ride, New Year’s Eve finds me in a downtown Chicago hotel, waiting for midnight fireworks to break over the river as I type the last line. I’m closing the first chapter of my life and stepping into adulthood, being deeply grateful, a little scared, genuinely excited, and committed to showing up and feeling through all of it.
 
 Happy New Year, everyone. Here's to 2027.
 
