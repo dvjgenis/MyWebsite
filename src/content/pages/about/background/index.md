@@ -21,6 +21,7 @@ youtube:
 
 ## Table of Contents
 
+- [Do It Scared: Closing Out 2026 (12.31.26)](#do-it-scared-closing-out-2026-12-31-26)
 - [The Dual Cost of Filipino Resiliency (10.19.26)](#the-dual-cost-of-filipino-resiliency-10-19-26)
 - [Rest (07.05.26)](#rest-07-05-26)
 - [The Art of Uncalculating (06.06.26)](#the-art-of-uncalculating-06-06-26)
@@ -35,6 +36,46 @@ youtube:
 - [History as a Guide to Modern Living Part 1 (11.21.23)](#history-as-a-guide-to-modern-living-part-1-11-21-23)
 - [A Musical Journey Through Identity and Culture (11.21.23)](#a-musical-journey-through-identity-and-culture-11-21-23)
 - [Rooted in Two Worlds (11.20.23)](#rooted-in-two-worlds-11-20-23)
+
+## Do It Scared: Closing Out 2026 (12.31.26)
+
+I started writing my last blog for this year in Doha, Qatar, on a dhow boat, in a region everyone told me to stay away from. Looking back, it's been such a year of graciousness, because I doubted this year would ever happen.
+
+Long story short, I started off the year in Colorado with Bridges to celebrate the new year, singing "Ikaw Lang Ang Mamahalin" at the Vision Conference while barely holding onto my voice. In March, I did missionary and philanthropic work in Costa Rica. We went house to house installing water filters and teaching locals to keep serving their own neighbors long after we flew home.
+
+![Singing and playing keyboard on stage at the Vision Conference](/images/about/background/do-it-scared-keyboard.jpg)
+
+In May, I graduated from the University of Illinois. Then I got time to rest and focus on my community for five or six months. I helped Donna Adams keep the Clean Up Give Back app running for her volunteers and got more involved in my churches, especially now that I could serve with my tech skills.
+
+![Tossing my graduation cap at Memorial Stadium after graduating from the University of Illinois](/images/about/background/do-it-scared-graduation.jpg)
+
+Then I got a dream role job as a Forward Deployed Engineer at Capgemini Invent, a role that's still new in consulting, building AI alongside clients. All of that came right before I got accepted to present at ISMIR 2026 in Abu Dhabi.
+
+![With colleagues at Capgemini Invent celebrating together](/images/about/background/do-it-scared-capgemini.jpg)
+
+Which brings me to three weeks in the Middle East.
+
+In Dubai, Tito Joevic and Tita Riza took me in like their own. Tito Joevic cooked me meals every single day and showed me around so much of Dubai. In Abu Dhabi, Tita Delly showed me the city, and at NYU Abu Dhabi I presented HarmonyForge at the first ISMIR ever held in the Arab world. At the banquet jam session I sang "Who's Lovin' You," and I left with an ISMIR family from Berlin and Barcelona to Turkey and Jerusalem. In Doha, Tita Gertrude, Tita Geraldine and my long lost cousins Eugene and Trish welcomed me like we had never lost touch. And through all of it, I got to share my testimony with every one of them.
+
+So many people were discouraging me because of the war and the Hormuz crisis, and being in the UAE and Qatar, I would've gotten front row seats. Even my mom asked me to come home early.
+
+And I have zero regrets. It was amazing, and I felt perfectly safe the whole time. I fell in love with these countries, from the call to prayer echoing off the minarets and the white marble of the Sheikh Zayed Grand Mosque to the dunes glowing at sunset and a culture that welcomes guests like family. What a beautiful part of the world.
+
+![Riding a horse across desert dunes in the Middle East](/images/about/background/do-it-scared-horse.jpg)
+
+But I really, really didn't think this year would happen. I thought I would've had to extend college one more semester, because I would end up failing my classes since my daily panic attacks wouldn't stop. Or I would stroke out because of all the aches, the vertigo and the stress, or get hospitalized again. I had already been to the ER several times. I believed I'd never travel abroad again, much less alone.
+
+But man, God is so, so, so good. I really would've never made it on my own. I used to pray for the fear to go away. This year He let the fear ride in the passenger seat while He kept His hands on the wheel.
+
+For some reason, I just felt this calling to go anyway, something the me from nine months ago would've shut down out of fear, just because I'd be traveling solo again. And don't get me wrong, I did have an anxiety attack my first night in Dubai. But then again, sometimes you just gotta do it. Even if you do it scared, anxious, or hesitant, as long as you show up.
+
+It's a privilege, and only by God's grace, that I'm traveling again. Going abroad solo again, especially to the Middle East, was my statement to my past self, the guy in the ER who was sure his world had gotten smaller for good. You were wrong, buddy, but I love you all the same. It got bigger. Next week I fly to New York, then San Francisco, for my next business trips.
+
+![Airplane wing over farmland at sunset on a flight](/images/about/background/do-it-scared-flight.jpg)
+
+And so, six weeks after that boat ride, I'm finishing this blog on New Year's Eve in my hotel in downtown Chicago, ready to watch the fireworks over the river at midnight. Different water, same God. I'm closing out the first chapter of my life and stepping into adulthood. I'm eternally grateful. And I'm going to keep showing up, afraid, excited, and whatever else I get to feel along the way.
+
+Happy New Year, everyone. Here's to 2027.
 
 ## The Dual Cost of Filipino Resiliency (10.19.26)
 

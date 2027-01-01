@@ -295,6 +295,7 @@ export const allRoutes: { title: string; href: string; section?: string }[] = [
 ];
 
 export const essayRoutes: { title: string; href: string; section?: string }[] = [
+  { title: "Do It Scared: Closing Out 2026", href: "/about/background/do-it-scared-closing-out-2026/", section: "Background" },
   { title: "The Dual Cost of Filipino Resiliency", href: "/about/background/the-dual-cost-of-filipino-resiliency/", section: "Background" },
   { title: "Rest", href: "/about/background/rest/", section: "Background" },
   { title: "The Art of Uncalculating", href: "/about/background/the-art-of-uncalculating/", section: "Background" },
