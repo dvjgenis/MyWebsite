@@ -108,13 +108,6 @@ export const initiativesTiles: ColorTileData[] = [
     image: "/images/initiatives/awards/15cff78094ca36f796696c92fca9cc03.jpg",
   },
   {
-    title: "Leadership Certification",
-    href: "/initiatives/leadership/",
-    description: "Illinois Leadership Center journey, competencies, and reflection.",
-    tone: "initiatives",
-    bg: "#7a3416",
-  },
-  {
     title: "Travels",
     href: "/initiatives/travels/",
     description: "Stories and snapshots from places I have been.",
